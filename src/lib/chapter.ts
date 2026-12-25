@@ -27,6 +27,8 @@ export interface RunBlock {
   errorCode?: string;
   crates: string[];
   tests: boolean;
+  /** Why the compiler in the page gives another result, if it does. */
+  native?: string;
   /** Asks the reader to guess before showing the result. */
   predict: boolean;
 }
@@ -293,6 +295,7 @@ function parseFence(info: string, body: string, id: string): Block {
     crates: settings.crates?.split(',') ?? [],
     tests: words.includes('test'),
     predict: words.includes('predict'),
+    native: settings.native,
   };
 }
 

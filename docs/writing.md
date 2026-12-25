@@ -58,4 +58,7 @@ stops if one does not do what the chapter says.
 
 Add `crates=tokio` to a `rust` fence to use a crate. It must be in `tools/crates.ts` and `tools/crate-build.ts`.
 
+Add `native="..."` where the compiler in the page gives another result, for example because of pointer sizes. The text is
+shown to the reader, and `npm run check:browser` does not compare the output.
+
 Notes start with `:::cpp`, `:::rule`, `:::deep` or `:::local` and end with `:::`.

@@ -199,19 +199,19 @@ The usual solution is to set `len` to 0 at the beginning and restore it at the e
 `alloc` must not be called with a layout of size zero. `dealloc` and `realloc` require the same layout that was used for the allocation. An allocation must not exceed `isize::MAX` bytes, because pointer offsets are signed.
 :::
 
-```rust exercise title="retain with panic safety"
-/// Works on `Vec` through its raw parts, so that the difficult part
-/// of the algorithm remains visible.
+```rust exercise title="Leave the vector valid after an error"
+/// Keeps the elements for which `keep` returns Ok(true), in their order.
+/// If `keep` returns an error, stops and returns it. The vector then contains
+/// the elements kept so far, followed by all elements not yet checked.
 ///
-/// Keeps the elements for which `keep` returns true, in their order.
-/// If `keep` panics, no element may be dropped twice. Leaking is acceptable.
-pub fn retain<T>(v: &mut Vec<T>, mut keep: impl FnMut(&T) -> bool) {
+/// This version leaves the vector invalid after an error.
+pub fn try_retain<T, E>(v: &mut Vec<T>, mut keep: impl FnMut(&T) -> Result<bool, E>) -> Result<(), E> {
     let len = v.len();
     let p = v.as_mut_ptr();
     let mut kept = 0;
     for i in 0..len {
         unsafe {
-            if keep(&*p.add(i)) {
+            if keep(&*p.add(i))? {
                 p.add(kept).write(p.add(i).read());
                 kept += 1;
             } else {
@@ -220,58 +220,63 @@ pub fn retain<T>(v: &mut Vec<T>, mut keep: impl FnMut(&T) -> bool) {
         }
     }
     unsafe { v.set_len(kept) };
+    Ok(())
 }
 --- hint
-Call `v.set_len(0)` before the loop. From then on, the vector owns no elements, and its destructor drops none during unwinding.
+Call `v.set_len(0)` before the loop, so that a panic in `keep` is harmless as well. After an error at position `i`, move the remaining `len - i` elements to position `kept` with `ptr::copy`, and set the length to `kept + len - i`.
 --- solution
-/// Keeps the elements for which `keep` returns true, in their order.
-/// If `keep` panics, the remaining elements are leaked.
-pub fn retain<T>(v: &mut Vec<T>, mut keep: impl FnMut(&T) -> bool) {
+use std::ptr;
+
+/// Keeps the elements for which `keep` returns Ok(true), in their order.
+/// If `keep` returns an error, stops and returns it. The vector then contains
+/// the elements kept so far, followed by all elements not yet checked.
+/// If `keep` panics, the elements are leaked.
+pub fn try_retain<T, E>(v: &mut Vec<T>, mut keep: impl FnMut(&T) -> Result<bool, E>) -> Result<(), E> {
     let len = v.len();
     // SAFETY: 0 is always a valid length. The function owns the elements now.
     unsafe { v.set_len(0) };
     let p = v.as_mut_ptr();
     let mut kept = 0;
-    for i in 0..len {
-        // SAFETY: `kept <= i < len`. Each element is moved or dropped once.
-        unsafe {
-            if keep(&*p.add(i)) {
+    let mut result = Ok(());
+    let mut i = 0;
+    while i < len {
+        // SAFETY: `kept <= i < len`, and element `i` has not been moved or dropped.
+        match keep(unsafe { &*p.add(i) }) {
+            // SAFETY: as above. The element is moved once, and its old place is not read again.
+            Ok(true) => unsafe {
                 p.add(kept).write(p.add(i).read());
                 kept += 1;
-            } else {
-                p.add(i).drop_in_place();
+            },
+            // SAFETY: as above. The element is dropped once.
+            Ok(false) => unsafe { p.add(i).drop_in_place() },
+            Err(e) => {
+                result = Err(e);
+                break;
             }
         }
+        i += 1;
     }
-    // SAFETY: the first `kept` elements are initialised.
-    unsafe { v.set_len(kept) };
+    // SAFETY: the elements from `i` on are initialised, and both ranges are in the allocation.
+    // Afterwards, the first `kept + len - i` elements are initialised.
+    unsafe {
+        ptr::copy(p.add(i), p.add(kept), len - i);
+        v.set_len(kept + len - i);
+    }
+    result
 }
 --- tests
-    use std::panic::{AssertUnwindSafe, catch_unwind};
-    use std::rc::Rc;
-
     #[test]
     fn keeps_matching_elements() {
         let mut v: Vec<String> = (1..=6).map(|n| n.to_string()).collect();
-        retain(&mut v, |s| s != "2" && s != "5");
+        assert_eq!(try_retain(&mut v, |s| Ok::<_, ()>(s != "2" && s != "5")), Ok(()));
         assert_eq!(v, ["1", "3", "4", "6"]);
     }
     #[test]
-    fn no_double_drop_after_panic() {
-        let r = Rc::new(());
-        let mut v = vec![Rc::clone(&r), Rc::clone(&r), Rc::clone(&r)];
-        let mut calls = 0;
-        let result = catch_unwind(AssertUnwindSafe(|| {
-            retain(&mut v, |_| {
-                calls += 1;
-                assert!(calls < 3, "test panic");
-                false
-            });
-        }));
-        assert!(result.is_err());
-        drop(v);
-        // Two elements were dropped, one was leaked, and `r` itself remains.
-        assert!(Rc::strong_count(&r) >= 2, "an element was dropped twice");
+    fn stays_valid_after_an_error() {
+        let mut v = vec![1, 2, 3, 4, 5];
+        let result = try_retain(&mut v, |&n| if n == 4 { Err("stop") } else { Ok(n % 2 == 1) });
+        assert_eq!(result, Err("stop"));
+        assert_eq!(v, [1, 3, 4, 5]);
     }
 ```
 

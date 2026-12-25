@@ -110,7 +110,7 @@ fn main() {
 
 An `Option<&T>` is the same size as a pointer. The compiler knows a reference is never zero, so it represents `None` as zero. This is the **niche optimisation**. It also applies to user-defined types.
 
-```rust
+```rust native="The output was recorded on a 64-bit computer. The compiler in this page uses 32-bit pointers."
 use std::num::NonZeroU32;
 
 fn main() {

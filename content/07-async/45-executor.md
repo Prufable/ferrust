@@ -106,7 +106,10 @@ impl Timers {
         let Some(Reverse((deadline, id))) = self.deadlines.pop() else {
             panic!("all tasks are waiting, and no timer is active");
         };
-        std::thread::sleep(deadline.saturating_duration_since(Instant::now()));
+        // `sleep` may end slightly early on some systems.
+        while Instant::now() < deadline {
+            std::thread::sleep(deadline.saturating_duration_since(Instant::now()));
+        }
         if let Some(waker) = self.wakers.remove(&id) {
             waker.wake();
         }

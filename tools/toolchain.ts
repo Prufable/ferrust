@@ -55,6 +55,17 @@ const patched = patch(
 );
 writeFileSync(worker, patched);
 
+// Programs that use proc-macro2 import this function, although only macros inside rustc ever call it.
+const threads = `${OUT}/browser-kernel/thread-worker.js`;
+writeFileSync(
+  threads,
+  patch(
+    readFileSync(threads, 'utf8'),
+    'env: { memory }',
+    'env: { memory, __rustc_proc_macro_dispatch: () => 0 }',
+  ),
+);
+
 interface Index {
   crates: { name: string; version: string; id: string }[];
   externs: Record<string, string[]>;

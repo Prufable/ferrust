@@ -26,7 +26,7 @@ fn main() {
     let start = Instant::now();
     let mut plain = String::new();
     for w in &words {
-        plain = plain + w.clone().as_str();
+        plain = format!("{plain}{w}"); // Copies the complete text each time.
     }
     let first = start.elapsed();
 

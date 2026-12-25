@@ -74,7 +74,7 @@ A field of a packed struct can be copied, as in `let n = h.length;`, but it cann
 
 If a type has bit patterns that are not valid values, an enum can use them for its other variants. Such a pattern is called a **niche**.
 
-```rust
+```rust native="The output was recorded on a 64-bit computer. The compiler in this page uses 32-bit pointers."
 use std::num::NonZeroU32;
 
 enum Status {

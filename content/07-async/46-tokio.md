@@ -76,7 +76,7 @@ async fn slow() -> u32 {
     7
 }
 
-#[tokio::main]
+#[tokio::main(flavor = "current_thread")] // One thread is sufficient here.
 async fn main() {
     tokio::select! {
         n = slow() => println!("finished with {n}"),

@@ -27,7 +27,7 @@ fn main() {
 
 `&[T]` refers to a sequence of `T` values owned by an array, a `Vec` or another container. A range selects a part of it.
 
-```rust
+```rust native="The output was recorded on a 64-bit computer. The compiler in this page uses 32-bit pointers."
 fn sum(values: &[i32]) -> i32 {
     values.iter().sum()
 }

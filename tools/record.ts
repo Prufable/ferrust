@@ -153,6 +153,10 @@ await Promise.all(
           `${job.where} ${problem}\n${result.messages.slice(0, 900)}${result.stdout.slice(-400)}${result.stderr.slice(0, 300)}`,
         );
       if (!job.save) continue;
+      if (problem) {
+        delete next[keyOf(job.code, job.tests)];
+        continue;
+      }
       const key = keyOf(job.code, job.tests);
       const old = saved[key];
       if (verify && !old) problems.push(`${job.where} has not been recorded. Run npm run record.`);

@@ -25,7 +25,7 @@ It is released in a stable version, about six weeks later
 
 An unstable feature must be enabled explicitly, and only the nightly compiler accepts this:
 
-```rust fails=E0554
+```rust fails=E0554 native="The compiler in this page is a nightly version and accepts this attribute."
 #![feature(try_blocks)]
 
 fn main() {

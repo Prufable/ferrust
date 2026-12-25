@@ -73,6 +73,7 @@ export function Run({ block, html, saved }: Props) {
             </p>
           )}
           {result && <Output result={result} />}
+          {block.native && (result || edited) && <p className="soft">{block.native}</p>}
           <RunnerNotes runner={runner} code={code} />
           <div className="row acts">
             <button type="button" className="btn main" onClick={run} disabled={runner.busy}>

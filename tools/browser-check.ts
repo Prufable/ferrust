@@ -32,6 +32,7 @@ interface Job {
   expect: 'ok' | 'fails' | 'panics' | 'passes';
   errorCode?: string;
   recorded?: Recorded;
+  native?: string;
 }
 
 const saved: Record<string, Recorded> = JSON.parse(readFileSync('content/recorded.json', 'utf8'));
@@ -50,6 +51,7 @@ const jobs: Job[] = globSync('content/*/*.md')
             expect: b.expect,
             errorCode: b.errorCode,
             recorded: saved[keyOf(b.code, b.tests)],
+            native: b.native,
           },
         ];
       if (b.type === 'exercise')
@@ -69,7 +71,8 @@ const run = (page: Page, job: Job): Promise<Ran> =>
       new Promise<Ran>((resolve) => {
         const w = window as unknown as { rust?: Worker; next?: number };
         w.rust ??= new Worker('/ferrust/toolchain/kernel/kernel-worker.js', { type: 'module' });
-        const id = (w.next = (w.next ?? 0) + 1);
+        w.next = (w.next ?? 0) + 1;
+        const id = w.next;
         const r: Ran = { compiled: false, messages: '', stdout: '', stderr: '', code: -1, timedOut: false };
         const listen = ({ data: m }: MessageEvent) => {
           if (m.id !== id) return;
@@ -104,6 +107,7 @@ const run = (page: Page, job: Job): Promise<Ran> =>
 const VARIES = /0x[0-9a-f]{6,}|ThreadId\(|\b\d+(\.\d+)?\s?(ns|µs|ms|s)\b/;
 
 function judge(job: Job, r: Ran): string | null {
+  if (job.native) return null;
   if (job.expect === 'fails') {
     if (r.compiled) return 'compiles in the page, but not with stable Rust';
     return job.errorCode === 'any' || r.messages.includes(`[${job.errorCode}]`)
@@ -122,7 +126,7 @@ function judge(job: Job, r: Ran): string | null {
 }
 
 function checkLinks() {
-  const pages = globSync('dist/**/*.html');
+  const pages = globSync('dist/**/*.html').filter((p) => !p.includes('toolchain'));
   const ids = new Map<string, Set<string>>();
   const idsOf = (file: string) => {
     let found = ids.get(file);

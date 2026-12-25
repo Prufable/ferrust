@@ -27,7 +27,7 @@ Procedural macros must be defined in a separate crate, because they have to be c
 proc-macro = true
 
 [dependencies]
-syn = "2"
+syn = "3"
 quote = "1"
 proc-macro2 = "1"
 ```

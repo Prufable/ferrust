@@ -50,7 +50,7 @@ A library must not assume either setting, because the application selects it.
 
 `std::panic::catch_unwind` returns `Err` if the closure panics. `JoinHandle::join` does the same for a thread.
 
-```rust
+```rust native="The compiler in this page ends the program at the first panic, so nothing can be caught there. The output was recorded on a computer."
 use std::panic;
 
 fn main() {
@@ -79,7 +79,7 @@ If a panic occurs halfway through an update, other code may observe the incomple
 
 `std::sync::Mutex` addresses the problem by **poisoning**: if a thread panics while holding the lock, later calls to `lock` return an error.
 
-```rust
+```rust native="The compiler in this page ends the program at the first panic, so nothing can be caught there. The output was recorded on a computer."
 use std::sync::{Arc, Mutex};
 use std::thread;
 

@@ -872,6 +872,12 @@ th {
   gap: 10px;
   max-width: 46em;
 }
+.entries .table {
+  max-width: none;
+}
+.entries .prose:has(.table) {
+  max-width: 62em;
+}
 .entry {
   display: grid;
   gap: 6px;
@@ -891,7 +897,9 @@ th {
   .top nav {
     order: 3;
     flex-basis: 100%;
-    gap: 0 16px;
+    justify-content: space-between;
+    gap: 0 8px;
+    font-size: clamp(13px, 3.9vw, 16px);
   }
   .where {
     order: 4;
@@ -899,6 +907,29 @@ th {
   }
   .part {
     grid-template-columns: 1fr;
+  }
+  /* C++ and Rust side by side, with the note and the chapter below them. */
+  .entries thead {
+    display: none;
+  }
+  .entries tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--faint);
+  }
+  .entries td {
+    border: 0;
+    padding: 0;
+  }
+  .entries td:nth-child(3) {
+    font-size: 16px;
+    color: var(--soft);
+  }
+  .entries td:nth-child(4)::before {
+    content: "Chapter ";
+    color: var(--soft);
   }
   .acts > .btn {
     flex: 1 1 40%;

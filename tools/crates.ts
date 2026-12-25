@@ -11,5 +11,15 @@ export const CRATES = [
   ...['lock_api', 'scopeguard', 'smallvec', 'cfg-if', 'serde_core', 'itoa', 'zmij', 'rand_core'],
   ...['rand_chacha', 'ppv-lite86', 'zerocopy', 'zerocopy-derive', 'getrandom', 'wasi', 'wasip2'],
   ...['unicode-ident', 'log', 'num_cpus', 'mio', 'thread_local', 'once_cell', 'wit-bindgen', 'tracing'],
-  ...['tracing-core'],
+  ...['tracing-core', 'backtrace', 'petgraph', 'fixedbitset', 'indexmap', 'hashbrown', 'equivalent'],
+  ...[
+    'foldhash',
+    'allocator-api2',
+    'rustc-demangle',
+    'addr2line',
+    'gimli',
+    'object',
+    'miniz_oxide',
+    'adler2',
+  ],
 ];
