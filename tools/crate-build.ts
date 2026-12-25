@@ -1,6 +1,7 @@
 /** Builds the crates chapters use, once, so examples can be compiled one by one with rustc. */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 const DIR = '.cache/crates';
 
@@ -8,6 +9,9 @@ const MANIFEST = `[package]
 name = "crates"
 version = "0.0.0"
 edition = "2024"
+
+[lints.cargo]
+unused_dependencies = "allow"
 
 [dependencies]
 anyhow = "1"
@@ -52,8 +56,8 @@ export async function crateFlags(crates: string[]): Promise<string[]> {
   built ??= build();
   const files = await built;
   return [
-    '-L',
-    `dependency=${DIR}/target/debug/deps`,
+    // Each crate has a folder of its own.
+    ...[...new Set([...files.values()].map(dirname))].flatMap((dir) => ['-L', `dependency=${dir}`]),
     ...crates.flatMap((c) => {
       const file = files.get(c.replaceAll('-', '_'));
       if (!file) throw new Error(`No crate called ${c}. Add it to tools/crate-build.ts.`);

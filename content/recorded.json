@@ -6,6 +6,13 @@
   "stderr": "",
   "code": 0
  },
+ "04e05dec488f8e1f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some('x')\nSome(36)\n",
+  "stderr": "",
+  "code": 0
+ },
  "09b3cbc6d19eb146": {
   "compiled": false,
   "messages": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn square(n: i32) -> i32 {\n  |    ------            ^^^ expected `i32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     n * n;\n  |          - help: remove this semicolon to return this value\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
@@ -41,10 +48,38 @@
   "stderr": "",
   "code": 1
  },
+ "13c2cee52635ffcf": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "499999500000 true\n1.5s\n",
+  "stderr": "",
+  "code": 0
+ },
  "177e39b5c28429b9": {
   "compiled": true,
   "messages": "",
   "stdout": "closed\nafter drop\n",
+  "stderr": "",
+  "code": 0
+ },
+ "18884a2ae6bde6ff": {
+  "compiled": false,
+  "messages": "error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)\n --> src/main.rs:2:30\n  |\n1 | fn first_number(text: &str) -> u32 {\n  | ---------------------------------- this function should return `Result` or `Option` to accept `?`\n2 |     let n: u32 = text.parse()?;\n  |                              ^ cannot use the `?` operator in a function that returns `u32`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "1ae4ce58ce9b8ade": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "STRASSE όσος\n[\"a\", \"b\", \"c\"]\nSome((\"key\", \"value = x\"))\nSome(\"3\")\na b c\ntrue\n",
+  "stderr": "",
+  "code": 0
+ },
+ "1efbb91af677d781": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "iron    |    iron|  iron  |**iron**\n0.35    0.351 35.1%\n00042 +42 0xff 0b00000101 1.2345e3\n[       0.4]\n\"tab\\t\" (\n    1,\n    \"a\",\n)\n",
   "stderr": "",
   "code": 0
  },
@@ -69,10 +104,24 @@
   "stderr": "",
   "code": 0
  },
+ "24515d35437482e4": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "  1 iron\n  2 oxide\n  1 rust\n1 line\n",
+  "stderr": "",
+  "code": 0
+ },
  "2836da2f699a5b34": {
   "compiled": true,
   "messages": "",
   "stdout": "2\n",
+  "stderr": "",
+  "code": 0
+ },
+ "290e3871b895b059": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "0\n25\n50\n75\n",
   "stderr": "",
   "code": 0
  },
@@ -97,6 +146,20 @@
   "stderr": "",
   "code": 1
  },
+ "323e16ea8577d59b": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "hook: panicked at src/main.rs:10:10:\nindex out of bounds: the len is 0 but the index is 0\ncaught: true\nhook: panicked at src/main.rs:14:40:\nin a thread\nthread failed: true\n",
+  "stderr": "",
+  "code": 0
+ },
+ "359f2916f8815d98": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "",
+  "stderr": "usage: greet NAME\n",
+  "code": 0
+ },
  "3b6a8fbf3ac572d5": {
   "compiled": true,
   "messages": "",
@@ -117,6 +180,13 @@
   "stdout": "declared after its use\n",
   "stderr": "",
   "code": 0
+ },
+ "41ac5462439eed20": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "",
+  "stderr": "\nthread 'main' panicked at src/main.rs:6:10:\nRefCell already borrowed\n",
+  "code": 101
  },
  "428348110ec12ad1": {
   "compiled": true,
@@ -171,6 +241,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "top edge at 9\nleft click at 9,5\nletter q\nkey '\\n'\nnothing\n",
+  "stderr": "",
+  "code": 0
+ },
+ "593446ecd2beca10": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Ok(80)\n`height` is not a number\n  caused by: invalid digit found in string\nmissing key `depth`\n",
   "stderr": "",
   "code": 0
  },
@@ -258,6 +335,13 @@
   "stderr": "",
   "code": 1
  },
+ "71e38d77ff267090": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "3\ncleaned up\n",
+  "stderr": "\nthread 'main' panicked at src/main.rs:10:5:\naverage of no values\n",
+  "code": 101
+ },
  "72f91d7a16c19036": {
   "compiled": true,
   "messages": "",
@@ -314,6 +398,13 @@
   "stderr": "",
   "code": 0
  },
+ "82662ea84f713d06": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[(\"iron\", 3), (\"ore\", 2), (\"oxide\", 1)]\n[\"iron\", \"rust\"]\n",
+  "stderr": "",
+  "code": 0
+ },
  "82c359f4696b1c35": {
   "compiled": true,
   "messages": "",
@@ -349,6 +440,13 @@
   "stderr": "",
   "code": 0
  },
+ "8a3b4d3fd0084683": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "3\n",
+  "stderr": "",
+  "code": 0
+ },
  "8afe72bda161a664": {
   "compiled": true,
   "messages": "",
@@ -369,6 +467,13 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "8e97217037374ada": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "possibly inconsistent: []\n",
+  "stderr": "",
+  "code": 0
  },
  "91141549311723ff": {
   "compiled": true,
@@ -412,6 +517,20 @@
   "stderr": "",
   "code": 0
  },
+ "9e40708c3f9c567b": {
+  "compiled": false,
+  "messages": "error[E0072]: recursive type `List` has infinite size\n --> src/main.rs:1:1\n  |\n1 | enum List {\n  | ^^^^^^^^^\n2 |     Empty,\n3 |     Node(i32, List),\n  |               ---- recursive without indirection\n  |\nhelp: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle\n  |\n3 |     Node(i32, Box<List>),\n  |               ++++    +\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0072`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "a461b1880e623dfd": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "é🇮🇳\n11 bytes, 4 chars\n 0  U+0065\n 1  U+0301\n 3  U+1F1EE\n 7  U+1F1F3\n",
+  "stderr": "",
+  "code": 0
+ },
  "a4a6bb7e09644931": {
   "compiled": true,
   "messages": "",
@@ -432,6 +551,20 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "a8155ea2e0dbe668": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "3 3 after 2 reads\n",
+  "stderr": "",
+  "code": 0
+ },
+ "aa701a7b58cce31b": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[₹123.45] [    -₹0.50]\n",
+  "stderr": "",
+  "code": 0
  },
  "ac0535f634131070": {
   "compiled": false,
@@ -503,10 +636,31 @@
   "stderr": "",
   "code": 0
  },
+ "be5a6de2ce04d181": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Ok(42)\nErr(ParseIntError { kind: InvalidDigit })\n",
+  "stderr": "",
+  "code": 0
+ },
  "c1e684f1638b9ac6": {
   "compiled": true,
   "messages": "",
   "stdout": "Range { length: 6, first: 2, last: 8 } true\n(2, 8)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "c254dcd77e624fa7": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "42: F\n75: B\n99: A\nSome((0, \"F\"))\n",
+  "stderr": "",
+  "code": 0
+ },
+ "c3cd38df946e9869": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "21 bytes\nSome(\"line 3\")\n",
   "stderr": "",
   "code": 0
  },
@@ -524,10 +678,24 @@
   "stderr": "",
   "code": 0
  },
+ "cb7f87046bbd2393": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "12\nreading the limit from \"twelve\": invalid digit found in string\nthe limit must not be zero\n",
+  "stderr": "",
+  "code": 0
+ },
  "cc7258e0793dcec3": {
   "compiled": true,
   "messages": "",
   "stdout": "Ada: [3, 5]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "ce8ce083cffe32cb": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[1, 3, 5, 8] Ok(3)\n[1, 4, 3, 5]\n1 [5, 4, 3]\n[5] [4, 3]\n",
   "stderr": "",
   "code": 0
  },
@@ -556,6 +724,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "11 12\n",
+  "stderr": "",
+  "code": 0
+ },
+ "d8da9d70cc0c8c7e": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(\"root\")\nstrong 2 weak 1\ndrop root\ntrue\ndrop leaf\n",
   "stderr": "",
   "code": 0
  },
@@ -608,6 +783,13 @@
   "stderr": "",
   "code": 0
  },
+ "e905cf0c200572bd": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "port 8080\nerror: number too large to fit in target type\n",
+  "stderr": "",
+  "code": 0
+ },
  "e925fea6ce010be6": {
   "compiled": true,
   "messages": "warning: fields `title`, `width`, `height`, and `resizable` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Window {\n  |        ------ fields in this struct\n3 |     title: String,\n  |     ^^^^^\n4 |     width: u32,\n  |     ^^^^^\n5 |     height: u32,\n  |     ^^^^^^\n6 |     resizable: bool,\n  |     ^^^^^^^^^\n  |\n  = note: `Window` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
@@ -636,6 +818,13 @@
   "stderr": "",
   "code": 0
  },
+ "ef36be634499acd3": {
+  "compiled": false,
+  "messages": "error[E0463]: can't find crate for `thiserror`\n --> src/main.rs:1:5\n  |\n1 | use thiserror::Error;\n  |     ^^^^^^^^^ can't find crate\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0463`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "f15fa81657d00969": {
   "compiled": true,
   "messages": "",
@@ -649,6 +838,13 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "f29c3ff40047b218": {
+  "compiled": true,
+  "messages": "warning: calls to `std::str::from_utf8` with an invalid literal always return an error\n --> src/main.rs:5:22\n  |\n3 |     let bad = [0x72, 0xff, 0x74];\n  |               ------------------ the literal was valid UTF-8 up to the 1 bytes\n4 |     println!(\"{:?}\", std::str::from_utf8(&good));\n5 |     println!(\"{:?}\", std::str::from_utf8(&bad));\n  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(invalid_from_utf8)]` on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "Ok(\"rust\")\nErr(Utf8Error { valid_up_to: 1, error_len: Some(1) })\nr�t\n[114, 97, 119] C:\\new\n",
+  "stderr": "",
+  "code": 0
  },
  "f36dc8f91dc42cd2": {
   "compiled": true,
