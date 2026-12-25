@@ -899,7 +899,7 @@ th {
     flex-basis: 100%;
     justify-content: space-between;
     gap: 0 8px;
-    font-size: clamp(13px, 3.9vw, 16px);
+    font-size: clamp(13px, 3.7vw, 16px);
   }
   .where {
     order: 4;

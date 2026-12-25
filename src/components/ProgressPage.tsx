@@ -106,8 +106,7 @@ export default function ProgressPage({ chapters, parts, exercises, questions }: 
         <h2>Your data</h2>
         <p>
           Progress is stored in this browser only. To use another device, export a file there and import it
-          here. Importing combines both, and the most recent change of each entry is kept. Sign-in with GitHub
-          and Google is planned.
+          here. Importing combines both, and the most recent change of each entry is kept.
         </p>
         <div className="row">
           <button type="button" className="btn quiet" onClick={download}>
