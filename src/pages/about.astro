@@ -1,0 +1,15 @@
+---
+import text from '/reference/about.md?raw';
+import Page from '../layouts/Page.astro';
+import { markdown } from '../lib/html.ts';
+---
+
+<Page title="About" description="Content, technology, privacy and licences.">
+  <div class="page" data-pagefind-body>
+    <div class="head">
+      <h1>About</h1>
+      <p class="lead">Content, technology, privacy and licences.</p>
+    </div>
+    <div class="prose" set:html={markdown(text)} />
+  </div>
+</Page>

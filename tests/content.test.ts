@@ -55,7 +55,8 @@ for (const chapter of chapters) {
         assert.ok(canFail(block), `${block.title} can be reached`);
       } else if (block.type === 'life') {
         const rows = block.code.split('\n').length;
-        for (const l of block.lines) assert.ok(l.from >= 1 && l.from <= l.to && l.to <= rows, `line of ${l.name}`);
+        for (const l of block.lines)
+          assert.ok(l.from >= 1 && l.from <= l.to && l.to <= rows, `line of ${l.name}`);
         for (const n of block.notes) assert.ok(n.line >= 1 && n.line <= rows, `note for line ${n.line}`);
       } else if (block.type === 'prose' || block.type === 'note') {
         assert.ok(!/^(```|:::)/m.test(block.markdown), 'has no unknown block');

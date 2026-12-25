@@ -1,0 +1,21 @@
+---
+import ProgressPage from '../components/ProgressPage.tsx';
+import Page from '../layouts/Page.astro';
+import { chapterLinks, chapters, PARTS } from '../lib/course.ts';
+
+const blocks = chapters.flatMap((c) => c.blocks);
+const exercises = blocks.flatMap((b) => (b.type === 'exercise' ? [{ id: b.id, title: b.title }] : []));
+const questions = blocks.reduce(
+  (n, b) => n + (b.type === 'quiz' ? b.questions.length : b.type === 'run' && b.predict ? 1 : 0),
+  0,
+);
+---
+
+<Page title="Progress" description="Your progress in the Ferrust course.">
+  <div class="page">
+    <div class="head">
+      <h1>Progress</h1>
+    </div>
+    <ProgressPage client:load chapters={chapterLinks} parts={PARTS} exercises={exercises} questions={questions} />
+  </div>
+</Page>

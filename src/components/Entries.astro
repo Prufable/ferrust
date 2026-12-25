@@ -1,0 +1,58 @@
+---
+/** A page of entries or tables from reference/, with a field that hides what does not match. */
+import { markdown } from '../lib/html.ts';
+
+interface Props {
+  text: string;
+  /** What the field is for. */
+  label: string;
+}
+const { text, label } = Astro.props;
+const groups = text
+  .split(/^(?=## )/m)
+  .filter((g) => g.trim())
+  .map((g) => {
+    const [head, ...entries] = g.split(/^(?=### )/m);
+    return { head: markdown(head), entries: entries.map(markdown) };
+  });
+---
+
+<div class="filter" data-filter>
+  <label for="filter">{label}</label>
+  <input class="field" id="filter" type="search" autocomplete="off" />
+  <p class="soft" role="status" data-none></p>
+</div>
+<div class="entries" data-pagefind-body>
+  {groups.map((g) => (
+    <section class="prose" data-group>
+      <Fragment set:html={g.head} />
+      {g.entries.map((html) => <div class="entry" data-item set:html={html} />)}
+    </section>
+  ))}
+</div>
+
+<script>
+  const field = document.querySelector<HTMLInputElement>('[data-filter] input');
+  const none = document.querySelector('[data-none]');
+  for (const row of document.querySelectorAll('[data-group] tbody tr')) row.setAttribute('data-item', '');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')].map((el) => ({
+    el,
+    text: (el.textContent ?? '').toLowerCase(),
+  }));
+
+  function apply() {
+    const words = (field?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const { el, text } of items) {
+      el.hidden = !words.every((w) => text.includes(w));
+      if (!el.hidden) shown++;
+    }
+    for (const group of document.querySelectorAll<HTMLElement>('[data-group]')) {
+      group.hidden = !group.querySelector('[data-item]:not([hidden])');
+    }
+    if (none) none.textContent = shown ? '' : `No entry matches “${field?.value}”.`;
+  }
+  field?.addEventListener('input', apply);
+  // The browser may have kept what was typed before.
+  apply();
+</script>

@@ -43,8 +43,16 @@ for (const path of [
 // Show what a failing test printed. A panic ends the program here, so the harness cannot print it later.
 const worker = `${OUT}/kernel/kernel-worker.js`;
 const source = readFileSync(worker, 'utf8');
-const patched = source.replace('"--force-run-in-process"]', '"--force-run-in-process", "--nocapture"]');
-if (patched === source) throw new Error('The compiler worker has changed. Check how it runs tests.');
+const patch = (text: string, from: string, by: string) => {
+  if (!text.includes(from)) throw new Error(`The compiler worker has changed: ${from} is gone.`);
+  return text.replace(from, by);
+};
+// Nightly already uses the next borrow checker and trait solver. Chapters describe stable Rust, so use its ones.
+const patched = patch(
+  patch(source, '"--force-run-in-process"]', '"--force-run-in-process", "--nocapture"]'),
+  '"-Zthreads=1"',
+  '"-Zthreads=1", "-Zpolonius=off", "-Znext-solver=coherence"',
+);
 writeFileSync(worker, patched);
 
 interface Index {

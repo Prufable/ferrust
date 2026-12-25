@@ -1,0 +1,15 @@
+---
+import text from '/reference/cpp.md?raw';
+import Entries from '../components/Entries.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="C++ to Rust" description="C++ constructs and their Rust counterparts, with links to the chapters.">
+  <div class="page">
+    <div class="head">
+      <h1>C++ to Rust</h1>
+      <p class="lead">C++ constructs and their closest counterparts in Rust. The notes state the most important differences.</p>
+    </div>
+    <Entries text={text} label="Filter by C++ or Rust name" />
+  </div>
+</Page>

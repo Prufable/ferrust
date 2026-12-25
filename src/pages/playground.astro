@@ -1,0 +1,27 @@
+---
+import Playground from '../activities/Playground.tsx';
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Playground" description="Write, run and share Rust programs in the browser.">
+  <div class="page">
+    <div class="head">
+      <h1>Playground</h1>
+      <p class="lead">
+        Write, run and test a program. It is compiled on your device and stored in this browser. A copied link contains
+        the complete code.
+      </p>
+    </div>
+    <Playground client:load />
+    <div class="note">
+      <strong>Available crates</strong>
+      <p>
+        <code>anyhow</code>, <code>crossbeam</code>, <code>futures-util</code>, <code>itertools</code>,
+        <code>parking_lot</code>, <code>proc-macro2</code>, <code>quote</code>, <code>rand</code>, <code>rayon</code>,
+        <code>serde</code>, <code>serde_json</code>, <code>syn</code>, <code>thiserror</code>, <code>tokio</code> and
+        <code>tokio-stream</code>. Programs have no access to the network or to your files, and stop after ten seconds.
+        Ctrl+Enter or Cmd+Enter runs the program.
+      </p>
+    </div>
+  </div>
+</Page>

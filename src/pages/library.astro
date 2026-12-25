@@ -1,0 +1,15 @@
+---
+import text from '/reference/library.md?raw';
+import Entries from '../components/Entries.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Library" description="Books, official documentation and research papers about Rust, with summaries.">
+  <div class="page">
+    <div class="head">
+      <h1>Library</h1>
+      <p class="lead">Books, documentation and research papers used for this course, each with a short summary.</p>
+    </div>
+    <Entries text={text} label="Filter by title, author or topic" />
+  </div>
+</Page>

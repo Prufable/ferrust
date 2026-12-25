@@ -815,8 +815,8 @@ th {
 }
 .entries {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
-  max-width: 48em;
 }
 .entries h2 {
   font-size: 28px;
@@ -825,6 +825,56 @@ th {
 .entries h3 {
   font-size: 20px;
   font-weight: 600;
+}
+
+/* Progress, filters */
+.totals {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 32px;
+  align-items: end;
+}
+.totals dt {
+  font-size: 17px;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.totals dd {
+  margin: 0;
+}
+.section {
+  display: grid;
+  gap: 18px;
+  max-width: 46em;
+}
+.section h2 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.rows {
+  list-style: none;
+  padding: 0;
+}
+.rows a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--faint);
+  text-decoration: none;
+}
+.rows a:hover span:first-child {
+  text-decoration: underline;
+}
+.filter {
+  display: grid;
+  gap: 10px;
+  max-width: 46em;
+}
+.entry {
+  display: grid;
+  gap: 6px;
 }
 
 @media (max-width: 640px) {

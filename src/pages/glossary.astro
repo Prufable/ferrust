@@ -1,0 +1,15 @@
+---
+import text from '/reference/glossary.md?raw';
+import Entries from '../components/Entries.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Glossary" description="Rust terms and common compiler errors, explained briefly.">
+  <div class="page">
+    <div class="head">
+      <h1>Glossary</h1>
+      <p class="lead">Definitions of terms used in the course, followed by common compiler errors, their causes and solutions.</p>
+    </div>
+    <Entries text={text} label="Filter by term or error code" />
+  </div>
+</Page>

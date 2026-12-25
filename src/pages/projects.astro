@@ -1,0 +1,15 @@
+---
+import text from '/reference/projects.md?raw';
+import Page from '../layouts/Page.astro';
+import { markdown } from '../lib/html.ts';
+---
+
+<Page title="Projects" description="Six optional projects that combine the material of several parts. They are developed locally with Cargo.">
+  <div class="page" data-pagefind-body>
+    <div class="head">
+      <h1>Projects</h1>
+      <p class="lead">Six optional projects that combine the material of several parts. They are developed locally with Cargo.</p>
+    </div>
+    <div class="prose" set:html={markdown(text)} />
+  </div>
+</Page>
