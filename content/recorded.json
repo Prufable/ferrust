@@ -1,7 +1,21 @@
 {
+ "005096d84eda309f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "sqrt: 3\ndouble: 18\n[Some(1), Some(2)] [4, 4]\n",
+  "stderr": "",
+  "code": 0
+ },
  "09b3cbc6d19eb146": {
   "compiled": false,
   "messages": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn square(n: i32) -> i32 {\n  |    ------            ^^^ expected `i32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     n * n;\n  |          - help: remove this semicolon to return this value\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "09dce16d8c1873d5": {
+  "compiled": false,
+  "messages": "error[E0277]: the trait bound `{float}: Ord` is not satisfied\n --> src/main.rs:3:7\n  |\n3 |     v.sort();\n  |       ^^^^ the trait `Ord` is not implemented for `{float}`\n  |\n  = help: the following other types implement trait `Ord`:\n            i128\n            i16\n            i32\n            i64\n            i8\n            isize\n            u128\n            u16\n          and 4 others\nnote: required by a bound in `slice::<impl [T]>::sort`\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/alloc/src/slice.rs:131:4\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
@@ -34,6 +48,13 @@
   "stderr": "",
   "code": 0
  },
+ "21e509e40923e62d": {
+  "compiled": false,
+  "messages": "error[E0382]: borrow of moved value: `names`\n --> src/main.rs:6:26\n  |\n2 |     let names = vec![\"iron\".to_string(), \"oxide\".to_string()];\n  |         ----- move occurs because `names` has type `Vec<String>`, which does not implement the `Copy` trait\n3 |     for name in names {\n  |                 ----- `names` moved due to this implicit call to `.into_iter()`\n...\n6 |     println!(\"{} names\", names.len());\n  |                          ^^^^^ value borrowed here after move\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `names`\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n3 |     for name in &names {\n  |                 +\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "2274953a83360609": {
   "compiled": false,
   "messages": "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let first = &v[0];\n  |                  - immutable borrow occurs here\n4 |     v.push(4);\n  |     ^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{first}\");\n  |                ----- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0502`.\n",
@@ -41,12 +62,26 @@
   "stderr": "",
   "code": 1
  },
+ "23830063acfd7d48": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[1, 2, 3, 4]\n",
+  "stderr": "",
+  "code": 0
+ },
  "2836da2f699a5b34": {
   "compiled": true,
   "messages": "",
   "stdout": "2\n",
   "stderr": "",
   "code": 0
+ },
+ "2f092f84f03eb2ca": {
+  "compiled": false,
+  "messages": "error[E0373]: closure may outlive the current function, but it borrows `start`, which is owned by the current function\n --> src/main.rs:3:5\n  |\n3 |     |n| n + start\n  |     ^^^     ----- `start` is borrowed here\n  |     |\n  |     may outlive borrowed value `start`\n  |\nnote: closure is returned here\n --> src/main.rs:3:5\n  |\n3 |     |n| n + start\n  |     ^^^^^^^^^^^^^\nhelp: to force the closure to take ownership of `start` (and any other referenced variables), use the `move` keyword\n  |\n3 |     move |n| n + start\n  |     ++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0373`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  },
  "300720e561992ae8": {
   "compiled": false,
@@ -69,6 +104,13 @@
   "stderr": "",
   "code": 0
  },
+ "3d979548cfb83b49": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "a shape with area 3.14\na square with side 2\n",
+  "stderr": "",
+  "code": 0
+ },
  "3ff6de0accac9698": {
   "compiled": true,
   "messages": "",
@@ -76,10 +118,31 @@
   "stderr": "",
   "code": 0
  },
+ "428348110ec12ad1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "3\nOk([1, 2, 3])\nErr(ParseIntError { kind: InvalidDigit })\n",
+  "stderr": "",
+  "code": 0
+ },
  "4bef1ec524d7620b": {
   "compiled": true,
   "messages": "",
   "stdout": "[1, 1]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "4d994a1c351522d6": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Pair { first: \"one\", second: 1 }\n5\n",
+  "stderr": "",
+  "code": 0
+ },
+ "4e97d29b971c7b8a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "7\n",
   "stderr": "",
   "code": 0
  },
@@ -97,6 +160,13 @@
   "stderr": "",
   "code": 1
  },
+ "53258c4e2be4156d": {
+  "compiled": false,
+  "messages": "error[E0038]: the trait `Duplicate` is not dyn compatible\n  --> src/main.rs:12:20\n   |\n12 |     let d: Box<dyn Duplicate> = Box::new(1);\n   |                    ^^^^^^^^^ `Duplicate` is not dyn compatible\n   |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n  --> src/main.rs:2:28\n   |\n 1 | trait Duplicate {\n   |       --------- this trait is not dyn compatible...\n 2 |     fn duplicate(&self) -> Self;\n   |                            ^^^^ ...because method `duplicate` references the `Self` type in its return type\n   = help: consider moving `duplicate` to another trait\n   = help: only type `i32` implements `Duplicate`; consider using it directly instead.\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0038`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "5356abfb35e03b8a": {
   "compiled": true,
   "messages": "",
@@ -110,6 +180,13 @@
   "stdout": "lock first\nrelease first\nthe first lock is no longer held\nlock second\nthe second lock is still held\nrelease second\n",
   "stderr": "",
   "code": 0
+ },
+ "5b19fb8d69cf005f": {
+  "compiled": false,
+  "messages": "error[E0382]: use of moved value: `consume`\n --> src/main.rs:5:5\n  |\n4 |     consume();\n  |     --------- `consume` moved due to this call\n5 |     consume();\n  |     ^^^^^^^ value used here after move\n  |\nnote: closure cannot be invoked more than once because it moves the variable `name` out of its environment\n --> src/main.rs:3:27\n  |\n3 |     let consume = || drop(name);\n  |                           ^^^^\nnote: this value implements `FnOnce`, which causes it to be moved when called\n --> src/main.rs:4:5\n  |\n4 |     consume();\n  |     ^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  },
  "5c9ab35e37ee6a82": {
   "compiled": false,
@@ -146,6 +223,20 @@
   "stderr": "",
   "code": 1
  },
+ "66219b48f4e5224d": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "by aeroplane by broom\n",
+  "stderr": "",
+  "code": 0
+ },
+ "6ba68b40eab02e06": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "RUST\n",
+  "stderr": "",
+  "code": 0
+ },
  "6d0c74594d417615": {
   "compiled": false,
   "messages": "error[E0106]: missing lifetime specifier\n --> src/main.rs:1:32\n  |\n1 | fn longer(a: &str, b: &str) -> &str {\n  |              ----     ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {\n  |          ++++     ++          ++          ++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0106`.\n",
@@ -153,10 +244,38 @@
   "stderr": "",
   "code": 1
  },
+ "6f604dd71d032606": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[1, 2, 3] sorted: true\nfalcon\n",
+  "stderr": "",
+  "code": 0
+ },
+ "70253acac9bbe409": {
+  "compiled": false,
+  "messages": "error[E0308]: mismatched types\n  --> src/main.rs:17:30\n   |\n17 |     println!(\"{}\", load_user(order));\n   |                    --------- ^^^^^ expected `Id<User>`, found `Id<Order>`\n   |                    |\n   |                    arguments to this function are incorrect\n   |\n   = note: expected struct `Id<User>`\n              found struct `Id<Order>`\nnote: function defined here\n  --> src/main.rs:11:4\n   |\n11 | fn load_user(id: Id<User>) -> u32 {\n   |    ^^^^^^^^^ ------------\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "72f91d7a16c19036": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Matrix([[7.0]])\n",
+  "stderr": "",
+  "code": 0
+ },
  "79439f88b11a9ee3": {
   "compiled": true,
   "messages": "",
   "stdout": "please wait\nsession a1b2\nerror 404\n",
+  "stderr": "",
+  "code": 0
+ },
+ "7ca9d490473b2649": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[\"IRON\", \"OXIDE\", \"RUST\", \"FERRITE\"]\n23 Some(\"ferrite\")\ntrue\nSome(2)\n",
   "stderr": "",
   "code": 0
  },
@@ -173,6 +292,13 @@
   "stdout": "1.2\n",
   "stderr": "",
   "code": 0
+ },
+ "7dc1acc3f3ae5b8a": {
+  "compiled": false,
+  "messages": "error: generic parameters may not be used in const operations\n --> src/main.rs:1:60\n  |\n1 | fn append<const N: usize>(a: [i32; N], last: i32) -> [i32; N + 1] {\n  |                                                            ^ cannot perform const operation using `N`\n  |\n  = help: const parameters may only be used as standalone arguments here, i.e. `N`\n\nerror: aborting due to 1 previous error\n\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  },
  "8147ebd6627a0ef5": {
   "compiled": true,
@@ -209,6 +335,13 @@
   "stderr": "",
   "code": 0
  },
+ "88f89c17213022b8": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(9) Some(\"c\")\nNone\n",
+  "stderr": "",
+  "code": 0
+ },
  "8943b908789d3939": {
   "compiled": true,
   "messages": "",
@@ -223,6 +356,20 @@
   "stderr": "",
   "code": 0
  },
+ "8b58965bf34b93c1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Vec2 { x: 2.0, y: 2.0 } Vec2 { x: -2.0, y: -2.0 } 2\n",
+  "stderr": "",
+  "code": 0
+ },
+ "8e77d274d8cbc6de": {
+  "compiled": false,
+  "messages": "error[E0117]: only traits defined in the current crate can be implemented for types defined outside of the crate\n --> src/main.rs:3:1\n  |\n3 | impl Display for Vec<i32> {\n  | ^^^^^^^^^^^^^^^^^--------\n  |                  |\n  |                  `Vec` is not defined in the current crate\n  |\n  = note: impl doesn't have any local type before any uncovered type parameters\n  = note: for more information see https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules\n  = note: define and implement a trait or new type instead\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0117`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "91141549311723ff": {
   "compiled": true,
   "messages": "",
@@ -230,10 +377,31 @@
   "stderr": "",
   "code": 0
  },
+ "92068aa7c21f39f5": {
+  "compiled": false,
+  "messages": "error[E0369]: binary operation `>` cannot be applied to type `&T`\n --> src/main.rs:4:14\n  |\n4 |         if v > best {\n  |            - ^ ---- &T\n  |            |\n  |            &T\n  |\nhelp: consider restricting type parameter `T` with trait `PartialOrd`\n  |\n1 | fn largest<T: std::cmp::PartialOrd>(values: &[T]) -> &T {\n  |             ++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0369`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "929989e2f85a018c": {
   "compiled": true,
   "messages": "",
   "stdout": "7\n",
+  "stderr": "",
+  "code": 0
+ },
+ "93b9d779d82b098b": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[3, 2, 1]\n10\n",
+  "stderr": "",
+  "code": 0
+ },
+ "978c7a94604d2055": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "key q\nother event: Quit\n",
   "stderr": "",
   "code": 0
  },
@@ -286,6 +454,13 @@
   "stderr": "",
   "code": 0
  },
+ "b3e3f2d0b48f2b52": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(\"done\") after [1, 2, 3]\n",
+  "stderr": "",
+  "code": 0
+ },
  "b764b20018570a41": {
   "compiled": true,
   "messages": "",
@@ -321,6 +496,13 @@
   "stderr": "",
   "code": 0
  },
+ "bdf7f39b09bf804f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "180.0 cm = 70.9 in\n",
+  "stderr": "",
+  "code": 0
+ },
  "c1e684f1638b9ac6": {
   "compiled": true,
   "messages": "",
@@ -353,6 +535,27 @@
   "compiled": true,
   "messages": "",
   "stdout": "src/app/page\n",
+  "stderr": "",
+  "code": 0
+ },
+ "d1c77dda7ec2715d": {
+  "compiled": false,
+  "messages": "error[E0392]: type parameter `T` is never used\n --> src/main.rs:1:11\n  |\n1 | struct Id<T> {\n  |           ^ unused type parameter\n  |\n  = help: consider removing `T`, referring to it in a field, or using a marker such as `PhantomData`\n  = help: if you intended `T` to be a const parameter, use `const T: /* Type */` instead\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0392`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "d4781108d63a2610": {
+  "compiled": false,
+  "messages": "error[E0119]: conflicting implementations of trait `Describe` for type `i32`\n  --> src/main.rs:11:1\n   |\n 5 | impl<T: std::fmt::Debug> Describe for T {\n   | --------------------------------------- first implementation here\n...\n11 | impl Describe for i32 {\n   | ^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `i32`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0119`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "d60e57c52e804590": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "11 12\n",
   "stderr": "",
   "code": 0
  },
@@ -433,6 +636,13 @@
   "stderr": "",
   "code": 0
  },
+ "f15fa81657d00969": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "11\n5\n",
+  "stderr": "",
+  "code": 0
+ },
  "f1852a5816ee4b93": {
   "compiled": false,
   "messages": "warning: unused variable: `fake`\n  --> src/main.rs:21:9\n   |\n21 |     let fake = account::Account { owner: \"Eve\".to_string(), balance: 1_000_000 };\n   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_fake`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0451]: field `balance` of struct `Account` is private\n  --> src/main.rs:21:61\n   |\n21 |     let fake = account::Account { owner: \"Eve\".to_string(), balance: 1_000_000 };\n   |                                                             ^^^^^^^ private field\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\nFor more information about this error, try `rustc --explain E0451`.\n",
@@ -440,12 +650,33 @@
   "stderr": "",
   "code": 1
  },
+ "f36dc8f91dc42cd2": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "<3> <x>\n[0, 2, 4, 6, 8]\n",
+  "stderr": "",
+  "code": 0
+ },
  "f5d4d99c28b0ad16": {
   "compiled": false,
   "messages": "error[E0382]: borrow of moved value: `name`\n --> src/main.rs:8:16\n  |\n6 |     let name = String::from(\"ferris\");\n  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait\n7 |     let loud = shout(name);\n  |                      ---- value moved here\n8 |     println!(\"{name} {loud}\");\n  |                ^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `shout` to borrow instead if owning the value isn't necessary\n --> src/main.rs:1:13\n  |\n1 | fn shout(s: String) -> String {\n  |    -----    ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     let loud = shout(name.clone());\n  |                          ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "f6314e83917a43c0": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "reading text\n4\nwriting text\n",
+  "stderr": "",
+  "code": 0
+ },
+ "f7896575b3f0c354": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[0, 2, 8, 34, 144, 610]\n[1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000]\n",
+  "stderr": "",
+  "code": 0
  },
  "fac90261c8161743": {
   "compiled": false,
