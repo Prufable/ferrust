@@ -10,7 +10,7 @@ export function Quiz({ block, html }: Props) {
   const [picks, setPicks] = useState<Record<number, number>>({});
 
   return (
-    <section className="block quiz" id={block.id} aria-label="Check yourself">
+    <section className="block quiz" id={block.id} aria-label="Review questions">
       {html.map((q, i) => {
         const pick = picks[i];
         const answered = pick !== undefined;
@@ -21,7 +21,8 @@ export function Quiz({ block, html }: Props) {
               <Html html={q.question} />
             </legend>
             {q.options.map((option, j) => {
-              const mark = answered && options[j].right ? 'Right' : answered && pick === j ? 'No' : '';
+              const mark =
+                answered && options[j].right ? 'Correct' : answered && pick === j ? 'Incorrect' : '';
               return (
                 <button
                   key={option}
@@ -33,7 +34,7 @@ export function Quiz({ block, html }: Props) {
                     progress.answer(`${block.id}/${i + 1}`, options[j].right);
                   }}
                 >
-                  {mark && <b className={mark === 'No' ? 'bad' : 'good'}>{mark}</b>}
+                  {mark && <b className={mark === 'Incorrect' ? 'bad' : 'good'}>{mark}</b>}
                   <Html html={option} />
                 </button>
               );

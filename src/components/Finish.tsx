@@ -15,10 +15,10 @@ export default function Finish({ slug, next }: { slug: string; next: ChapterLink
         href={next ? toChapter(next.slug) : to('/progress/')}
         onClick={() => !done && progress.finishChapter(slug)}
       >
-        {next ? `${done ? 'Next' : 'Finish, then'}: ${next.title}` : 'Finish the course'}
+        {next ? `${done ? 'Next' : 'Complete and continue'}: ${next.title}` : 'Complete the course'}
       </a>
       <button type="button" className="btn quiet" onClick={() => progress.finishChapter(slug, !done)}>
-        {done ? 'Mark as not finished' : 'Mark as finished'}
+        {done ? 'Mark as not completed' : 'Mark as completed'}
       </button>
     </div>
   );

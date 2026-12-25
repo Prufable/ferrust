@@ -23,7 +23,16 @@ sources:
 6. Exercises with tests.
 7. Three questions, one of them from an earlier chapter.
 
-Explain with a reason, not a slogan. Say what a feature costs. Name the exact term once, then use it.
+## Style
+
+Write as a technical reference does: precise, neutral and complete.
+
+- State facts directly. No slogans, jokes, dramatic contrasts or rhetorical questions.
+- Leads and headings describe the content: "Moving out of borrowed values", not "Leaving a hole".
+- Do not address the reader's feelings or abilities, and do not present the compiler as a person or an opponent.
+- Use the standard term, define it at first use, and keep using it.
+- Give the reason for a rule and the cost of a feature.
+- Prefer full sentences to fragments.
 
 ## Blocks
 

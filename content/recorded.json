@@ -1,4 +1,46 @@
 {
+ "09b3cbc6d19eb146": {
+  "compiled": false,
+  "messages": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn square(n: i32) -> i32 {\n  |    ------            ^^^ expected `i32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     n * n;\n  |          - help: remove this semicolon to return this value\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "0b8a725ded44ec26": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "using 8080\n80\nSome(8081)\nSome(443)\n8080\n",
+  "stderr": "",
+  "code": 0
+ },
+ "2836da2f699a5b34": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "2\n",
+  "stderr": "",
+  "code": 0
+ },
+ "3b6a8fbf3ac572d5": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "6 only a a to c\n",
+  "stderr": "",
+  "code": 0
+ },
+ "3ff6de0accac9698": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "declared after its use\n",
+  "stderr": "",
+  "code": 0
+ },
+ "5356abfb35e03b8a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "top edge at 9\nleft click at 9,5\nletter q\nkey '\\n'\nnothing\n",
+  "stderr": "",
+  "code": 0
+ },
  "5c9ab35e37ee6a82": {
   "compiled": false,
   "messages": "error[E0384]: cannot assign twice to immutable variable `tries`\n --> src/main.rs:4:5\n  |\n2 |     let tries = 1;\n  |         ----- first assignment to `tries`\n3 |     println!(\"try {tries}\");\n4 |     tries = 2;\n  |     ^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut tries = 1;\n  |         +++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0384`.\n",
@@ -13,6 +55,62 @@
   "stderr": "",
   "code": 1
  },
+ "5f66771cdb367f1a": {
+  "compiled": false,
+  "messages": "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let biggest = v.last();\n  |                   - immutable borrow occurs here\n5 |     v.push(9);\n  |     ^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"{biggest:?}\");\n  |                ------- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0502`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "62e1c25a647fbd25": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "4096 hello\n",
+  "stderr": "",
+  "code": 0
+ },
+ "79439f88b11a9ee3": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "please wait\nsession a1b2\nerror 404\n",
+  "stderr": "",
+  "code": 0
+ },
+ "81f5844845020cf8": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "A B impossible\n",
+  "stderr": "",
+  "code": 0
+ },
+ "82c359f4696b1c35": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Metres(1.8288000000000002) true\n8 bytes\n",
+  "stderr": "",
+  "code": 0
+ },
+ "82d8fd669cacdfcd": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "",
+  "stderr": "\nthread 'main' panicked at src/main.rs:4:9:\nattempt to add with overflow\n",
+  "code": 101
+ },
+ "8943b908789d3939": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "hot dosa with tamarind\n",
+  "stderr": "",
+  "code": 0
+ },
+ "8afe72bda161a664": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "200 Err(TryFromIntError(PosOverflow)) -56\n255 4294967295\n",
+  "stderr": "",
+  "code": 0
+ },
  "9bb3b9cea452e67b": {
   "compiled": true,
   "messages": "",
@@ -20,12 +118,124 @@
   "stderr": "",
   "code": 0
  },
+ "a4a6bb7e09644931": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "1 43\n",
+  "stderr": "",
+  "code": 0
+ },
+ "a60b59162e125b1a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "0: zero\n2: small\n50: medium\n-7: negative\n1000: large\n",
+  "stderr": "",
+  "code": 0
+ },
+ "a79c3619b839a9d4": {
+  "compiled": false,
+  "messages": "error[E0308]: mismatched types\n --> src/main.rs:3:20\n  |\n3 |     let big: i64 = small;\n  |              ---   ^^^^^ expected `i64`, found `i32`\n  |              |\n  |              expected due to this\n  |\nhelp: you can convert an `i32` to an `i64`\n  |\n3 |     let big: i64 = small.into();\n  |                         +++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "ac0535f634131070": {
+  "compiled": false,
+  "messages": "error[E0603]: function `spark` is private\n  --> src/main.rs:17:35\n   |\n17 |     println!(\"{}\", engine::parts::spark());\n   |                                   ^^^^^ private function\n   |\nnote: the function `spark` is defined here\n  --> src/main.rs:9:9\n   |\n 9 |         pub(super) fn spark() -> u32 {\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0603`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "bd2f5416ffcb91cb": {
   "compiled": true,
   "messages": "warning: fields `x` and `y` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Point {\n  |        ----- fields in this struct\n3 |     x: i32,\n  |     ^\n4 |     y: i32,\n  |     ^\n  |\n  = note: `Point` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
   "stdout": "Point { x: 1, y: 2 } Point { x: 1, y: 2 }\n",
   "stderr": "",
   "code": 0
+ },
+ "bd4b7ddddb04d3f9": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(443) None\n3 2 1 \n80 is a privileged port\ntrue\n",
+  "stderr": "",
+  "code": 0
+ },
+ "bda53ea79be2f92f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "slow mode\n100\n",
+  "stderr": "",
+  "code": 0
+ },
+ "c1e684f1638b9ac6": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Range { length: 6, first: 2, last: 8 } true\n(2, 8)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "cb4d54e5c460ed98": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "8 8\n8 8\n4 8\n4 4\n4 4\n",
+  "stderr": "",
+  "code": 0
+ },
+ "db59c3b6e4f49d0e": {
+  "compiled": false,
+  "messages": "error[E0004]: non-exhaustive patterns: `Signal::Amber` not covered\n  --> src/main.rs:8:11\n   |\n 8 |     match s {\n   |           ^ pattern `Signal::Amber` not covered\n   |\nnote: `Signal` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Signal {\n   |      ^^^^^^\n 2 |     Red,\n 3 |     Amber,\n   |     ----- not covered\n   = note: the matched value is of type `Signal`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n10 ~         Signal::Green => true,\n11 ~         Signal::Amber => todo!(),\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0004`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "dc72f5cde13ae1e3": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "111 steps\n3 2 1 0 \n7 x 6\n",
+  "stderr": "",
+  "code": 0
+ },
+ "e05835d34192916a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "None\n-2147483648\n2147483647\n(-2147483648, true)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "e925fea6ce010be6": {
+  "compiled": true,
+  "messages": "warning: fields `title`, `width`, `height`, and `resizable` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Window {\n  |        ------ fields in this struct\n3 |     title: String,\n  |     ^^^^^\n4 |     width: u32,\n  |     ^^^^^\n5 |     height: u32,\n  |     ^^^^^^\n6 |     resizable: bool,\n  |     ^^^^^^^^^\n  |\n  = note: `Window` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "Window { title: \"Editor\", width: 800, height: 0, resizable: false }\n",
+  "stderr": "",
+  "code": 0
+ },
+ "eb9b46967bca6b39": {
+  "compiled": false,
+  "messages": "error[E0308]: mismatched types\n --> src/main.rs:7:21\n  |\n7 |     let at: usize = find(&names, \"bjarne\");\n  |             -----   ^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `Option<usize>`\n  |             |\n  |             expected due to this\n  |\n  = note: expected type `usize`\n             found enum `Option<usize>`\nhelp: consider using `Option::expect` to unwrap the `Option<usize>` value, panicking if the value is an `Option::None`\n  |\n7 |     let at: usize = find(&names, \"bjarne\").expect(\"REASON\");\n  |                                           +++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "ec548bba2e1119b9": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "100 rupees\n",
+  "stderr": "",
+  "code": 0
+ },
+ "ee32065f268170d8": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "not a port, using 80\n8080 80\n",
+  "stderr": "",
+  "code": 0
+ },
+ "f1852a5816ee4b93": {
+  "compiled": false,
+  "messages": "warning: unused variable: `fake`\n  --> src/main.rs:21:9\n   |\n21 |     let fake = account::Account { owner: \"Eve\".to_string(), balance: 1_000_000 };\n   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_fake`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0451]: field `balance` of struct `Account` is private\n  --> src/main.rs:21:61\n   |\n21 |     let fake = account::Account { owner: \"Eve\".to_string(), balance: 1_000_000 };\n   |                                                             ^^^^^^^ private field\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\nFor more information about this error, try `rustc --explain E0451`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  },
  "f5d4d99c28b0ad16": {
   "compiled": false,
@@ -40,5 +250,19 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "fddea2bdf731699e": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "10 Ok(Low) Err(7)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "ff4da4231257ec62": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "43\n",
+  "stderr": "",
+  "code": 0
  }
 }

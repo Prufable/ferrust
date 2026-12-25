@@ -4,7 +4,7 @@ Values live in `src/styles/site.css`. Ferrust is Ticksharp's sibling: light, cal
 
 ## In one line
 
-One large thin number, black for the thing to press, and lines that show how long a value lives.
+One large, light number per page, one black button per block, and lines that show the lifetime of each value.
 
 ## Principles
 
@@ -13,7 +13,7 @@ One large thin number, black for the thing to press, and lines that show how lon
    highlighted with weight and grey, never colour.
 3. **Colour never works alone.** An owner is one thick line, a shared borrow two thin lines, a mutable borrow is dashed.
 4. **One black button per block.**
-5. **Exact words.** Use the real term, and explain it the first time. No exclamation marks, "Oops" or "Great job".
+5. **Professional text.** Follow the writing rules in `docs/writing.md`, on every page and button.
 6. **Nothing moves unless the reader presses something.**
 7. No Ferris, no Rust gear, no emoji.
 
@@ -44,3 +44,22 @@ One large thin number, black for the thing to press, and lines that show how lon
 - Blocks: radius 24. Buttons: full pill, at least 44 high.
 - Works from 360 px wide. Only a code block may scroll sideways.
 - The main button is full width on phones.
+
+## UX principles
+
+Based on [Laws of UX](https://lawsofux.com/). Check a new screen against this table.
+
+| Principle | What it means here |
+|---|---|
+| Hick's Law, Choice Overload | One main action per block and at most three others. Five links in the main menu |
+| Miller's Law, Chunking | 62 chapters are shown as 12 parts. A chapter is divided into short sections |
+| Goal-Gradient, Zeigarnik Effect | Progress is always visible, and Continue leads to the unfinished chapter |
+| Doherty Threshold | Stored results appear at once. Anything slower than 400 ms shows its status immediately |
+| Fitts's Law | Targets are at least 44 px high, and the main button is full width on phones |
+| Jakob's Law | Editor keys, search and links behave as they do elsewhere. No custom scrolling or gestures |
+| Common Region, Proximity | Code, its output and its buttons share one block |
+| Von Restorff Effect | Black is reserved for the main action, and colour for ownership |
+| Tesler's Law | The site handles the difficult parts, such as the reload for the compiler, not the reader |
+| Postel's Law | Exercises accept any solution that passes the tests |
+| Peak-End Rule | A chapter ends with review questions and one clear next step |
+| Active User | Every control works without instructions. Nothing has to be read first |

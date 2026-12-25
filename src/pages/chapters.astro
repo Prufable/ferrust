@@ -2,7 +2,6 @@
 import { ChapterList } from '../components/CourseMap.tsx';
 import Page from '../layouts/Page.astro';
 import { chapterLinks, PARTS } from '../lib/course.ts';
-import { toChapter } from '../lib/url.ts';
 ---
 
 <Page title="Chapters" description="Every part and chapter of the Ferrust course.">
@@ -10,8 +9,8 @@ import { toChapter } from '../lib/url.ts';
     <div class="head">
       <h1>Chapters</h1>
       <p class="lead">
-        Take them in order, or jump in: each chapter stands on its own. In a hurry? Parts 0, 2, 3, 6 and 9 are the
-        quick way in for a C++ programmer. <a href={toChapter('start')}>Start with chapter 1</a>.
+        The chapters are designed to be read in order, and each one lists what it assumes. For a shorter course, read
+        parts 0, 2, 3, 6 and 9.
       </p>
     </div>
     <ChapterList client:load chapters={chapterLinks} parts={PARTS} />

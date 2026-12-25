@@ -24,7 +24,7 @@ export function Output({ result }: { result: Recorded | Result }) {
       )}
       {timedOut && <p className="bad">Stopped after 10 seconds.</p>}
       {result.compiled && !printed && !result.stderr && !timedOut && (
-        <span className="soft">It compiled and ran, and printed nothing.</span>
+        <span className="soft">The program finished without output.</span>
       )}
     </div>
   );
@@ -37,15 +37,15 @@ export function RunnerNotes({ runner, code }: { runner: ReturnType<typeof useRun
     return (
       <div className="output" style={{ whiteSpace: 'normal', fontSize: 17 }}>
         <p>
-          <strong>Load the Rust compiler?</strong> It downloads about {DOWNLOAD_MB} MB once, then stays in
-          this browser. Your code is compiled on your own machine. The page reloads once to get ready.
+          <strong>Download the Rust compiler?</strong> The download is about {DOWNLOAD_MB} MB and is stored in
+          this browser for later use. Your code is compiled locally. The page reloads once.
         </p>
         <div className="row" style={{ marginTop: 12 }}>
           <button type="button" className="btn main" onClick={runner.agree}>
-            Load it
+            Download
           </button>
           <button type="button" className="btn quiet" onClick={runner.decline}>
-            Not now
+            Cancel
           </button>
         </div>
       </div>
@@ -65,9 +65,7 @@ export function RunnerNotes({ runner, code }: { runner: ReturnType<typeof useRun
   if (runner.busy) {
     return (
       <p className="soft" role="status">
-        {state.status === 'loading'
-          ? `${state.text.replace(/\.$/, '')}. The first time takes a while.`
-          : 'Compiling'}
+        {state.status === 'loading' ? `${state.text.replace(/\.$/, '')}` : 'Compiling'}
       </p>
     );
   }

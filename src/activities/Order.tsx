@@ -50,11 +50,11 @@ export function Order({ block, items }: Props) {
       </ol>
       <p className="say" role="status">
         {done ? (
-          <strong className="good">That is the order.</strong>
+          <strong className="good">Correct.</strong>
         ) : missed !== null ? (
-          <span className="bad">Something else happens before that.</span>
+          <span className="bad">Another step comes first.</span>
         ) : (
-          <span className="soft">Choose what happens {picked.length === 0 ? 'first' : 'next'}.</span>
+          <span className="soft">Select the {picked.length === 0 ? 'first' : 'next'} step.</span>
         )}
       </p>
       {done && (
@@ -67,7 +67,7 @@ export function Order({ block, items }: Props) {
               setSlips(0);
             }}
           >
-            Try again
+            Reset
           </button>
         </div>
       )}

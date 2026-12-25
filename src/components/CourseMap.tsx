@@ -27,7 +27,7 @@ export function StartButtons({ chapters }: Pick<Props, 'chapters'>) {
         {started ? `Continue: ${next.title}` : 'Start the course'}
       </a>
       <a className="btn quiet" href={to('/chapters/')}>
-        See all chapters
+        View all chapters
       </a>
     </div>
   );
@@ -40,11 +40,9 @@ export function CourseMap({ chapters, parts }: Props) {
       <div className="count">
         <div className="big">{chapters.length}</div>
         <p>
-          chapters, one line each.
+          chapters in {parts.filter((p) => chapters.some((c) => c.part === p.number)).length} parts
           <br />
-          <span className="soft">
-            {done === 0 ? 'A finished chapter turns black.' : `You have finished ${done}.`}
-          </span>
+          <span className="soft">{done} completed</span>
         </p>
       </div>
       <div className="map">
@@ -93,7 +91,7 @@ export function ChapterList({ chapters, parts }: Props) {
                   <a href={toChapter(c.slug)}>
                     <span className="soft">{c.number}</span>
                     <span>{c.title}</span>
-                    <span className="state">{isDone(c.slug) ? 'Finished' : `${c.minutes} min`}</span>
+                    <span className="state">{isDone(c.slug) ? 'Completed' : `${c.minutes} min`}</span>
                   </a>
                 </li>
               ))}
@@ -112,7 +110,7 @@ export function Strip({ chapters, now }: { chapters: ChapterLink[]; now: string 
     <div
       className="strip"
       role="img"
-      aria-label={`Chapter ${number} of ${chapters.length}. ${done} finished.`}
+      aria-label={`Chapter ${number} of ${chapters.length}. ${done} completed.`}
     >
       {chapters.map((c) => (
         <i key={c.slug} className={c.slug === now ? 'now' : isDone(c.slug) ? 'done' : undefined} />

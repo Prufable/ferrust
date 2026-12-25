@@ -24,14 +24,14 @@ export const begin = (block: InterleaveBlock): Schedule => ({
 
 type Vars = Record<string, number>;
 
-const valueOf = (word: string, own: Vars, shared: Vars): number =>
+const read = (word: string, own: Vars, shared: Vars): number =>
   /^-?\d+$/.test(word) ? Number(word) : (own[word] ?? shared[word] ?? 0);
 
 export function isTrue(test: string, own: Vars, shared: Vars): boolean {
   return test.split('&&').every((part) => {
     const [a, op, b] = part.trim().split(/\s+/);
-    const x = valueOf(a, own, shared);
-    const y = valueOf(b, own, shared);
+    const x = read(a, own, shared);
+    const y = read(b, own, shared);
     return op === '==' ? x === y : op === '!=' ? x !== y : op === '<' ? x < y : x > y;
   });
 }
@@ -63,8 +63,8 @@ export function run(block: InterleaveBlock, s: Schedule, thread: number, step: n
     else if (words[0] === 'unlock') shared[words[1]] = 0;
     else if (words[0] === 'cas') {
       const [, name, old, next, result] = words;
-      const worked = shared[name] === valueOf(old, own, shared);
-      if (worked) shared[name] = valueOf(next, own, shared);
+      const worked = shared[name] === read(old, own, shared);
+      if (worked) shared[name] = read(next, own, shared);
       store(result, worked ? 1 : 0);
     } else if (words[0] === 'skip') {
       if (isTrue(words.slice(1, 4).join(' '), own, shared)) {
@@ -72,8 +72,8 @@ export function run(block: InterleaveBlock, s: Schedule, thread: number, step: n
       }
     } else if (words[1] === '=') {
       const [name, , a, sign, b] = words;
-      const left = valueOf(a, own, shared);
-      store(name, b === undefined ? left : left + (sign === '-' ? -1 : 1) * valueOf(b, own, shared));
+      const left = read(a, own, shared);
+      store(name, b === undefined ? left : left + (sign === '-' ? -1 : 1) * read(b, own, shared));
     }
   }
   return {

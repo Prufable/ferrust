@@ -11,10 +11,10 @@ import { chapterLinks, PARTS } from '../lib/course.ts';
   <div class="page">
     <div class="hero">
       <div>
-        <h1>Rust, for people who already know C++</h1>
+        <h1>Rust for C++ programmers</h1>
         <p class="lead">
-          From your first move to building a lock, an executor and a proof. Examples run right in the page, on your own
-          machine.
+          A free, structured course on the Rust language, its standard library and its advanced documentation. Each
+          chapter includes examples and exercises that you can edit, compile and test in your browser.
         </p>
       </div>
       <StartButtons client:load chapters={chapterLinks} />
@@ -22,16 +22,16 @@ import { chapterLinks, PARTS } from '../lib/course.ts';
     <CourseMap client:load chapters={chapterLinks} parts={PARTS} />
     <div class="points">
       <div>
-        <h2>See who owns what</h2>
-        <p class="soft">Lines beside the code show where each value starts, who borrows it, and where it ends.</p>
+        <h2>Ownership diagrams</h2>
+        <p class="soft">Diagrams next to the code show the lifetime of each value and of every borrow.</p>
       </div>
       <div>
-        <h2>Break it, then repair it</h2>
-        <p class="soft">Exercises use the real Rust compiler, so you get the real errors, and real tests.</p>
+        <h2>Exercises with tests</h2>
+        <p class="soft">Exercises are compiled by rustc and checked by unit tests, without a server or an account.</p>
       </div>
       <div>
-        <h2>Go all the way down</h2>
-        <p class="soft">The later parts cover what the Reference and the Rustonomicon cover, with the papers behind them.</p>
+        <h2>Based on primary sources</h2>
+        <p class="soft">Chapters cite the Rust Book, the Reference, the Rustonomicon and the relevant research papers.</p>
       </div>
     </div>
   </div>

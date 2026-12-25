@@ -11,7 +11,7 @@ export function Memory({ block, captions }: Props) {
   const [step, setStep] = useState(0);
   const now = block.steps[step];
   return (
-    <section className="block" aria-label={block.title ?? 'Memory, step by step'}>
+    <section className="block" aria-label={block.title ?? 'Memory diagram'}>
       {block.title && <h3>{block.title}</h3>}
       <div className="memory">
         <Area title="Stack" items={now.stack} />
@@ -35,7 +35,6 @@ function Area({ title, items }: { title: string; items: MemoryStep['stack'] }) {
           <span>{item.name}</span>
           <span className="cells">
             {item.cells.map((cell, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: cells never move
               <span className={`cell ${cell.mark ?? ''}`} key={i}>
                 {cell.text.replaceAll('->', '→')}
               </span>

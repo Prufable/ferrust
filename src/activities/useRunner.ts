@@ -40,7 +40,6 @@ export function useRunner(id: string, request: () => runner.Request, onResult?: 
   }
 
   // Goes on by itself after the one reload that the first run needs.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: once, when the page opens
   useEffect(() => {
     // After this render, so the saved draft has been read.
     if (runner.takeResume(id)) setTimeout(() => void run());

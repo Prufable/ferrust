@@ -32,7 +32,7 @@ export function Run({ block, html, saved }: Props) {
     setShowSaved(false);
   }
 
-  const title = block.title ?? (block.predict ? 'Will it compile?' : undefined);
+  const title = block.title ?? (block.predict ? 'Does this program compile?' : undefined);
   const result = runner.result && edited ? runner.result : showSaved && !edited ? saved : null;
 
   return (
@@ -58,7 +58,7 @@ export function Run({ block, html, saved }: Props) {
                 progress.answer(block.id, yes === compiles);
               }}
             >
-              {yes ? 'Yes, it compiles' : 'No, it is refused'}
+              {yes ? 'It compiles' : 'It does not compile'}
             </button>
           ))}
         </div>
@@ -67,9 +67,9 @@ export function Run({ block, html, saved }: Props) {
           {block.predict && guess !== null && !edited && (
             <p role="status">
               <strong className={guess === compiles ? 'good' : 'bad'}>
-                {guess === compiles ? 'Right.' : 'Not quite.'}
+                {guess === compiles ? 'Correct.' : 'Incorrect.'}
               </strong>{' '}
-              {compiles ? 'It compiles.' : 'The compiler refuses it.'}
+              {compiles ? 'The program compiles.' : 'The compiler rejects this program.'}
             </p>
           )}
           {result && <Output result={result} />}
@@ -92,7 +92,7 @@ export function Run({ block, html, saved }: Props) {
                   runner.clear();
                 }}
               >
-                Put it back
+                Reset
               </button>
             )}
           </div>

@@ -19,7 +19,7 @@ const links = [
   ['/playground/', 'Playground'],
   ['/cpp/', 'C++ to Rust'],
   ['/library/', 'Library'],
-  ['/progress/', 'Your progress'],
+  ['/progress/', 'Progress'],
 ];
 const name = title === 'Ferrust' ? title : `${title} · Ferrust`;
 ---
@@ -60,11 +60,11 @@ const name = title === 'Ferrust' ? title : `${title} · Ferrust`;
     <slot name="under-header" />
     <main id="main"><slot /></main>
     <footer class="foot" data-pagefind-ignore>
-      <span>Free and open source, by Prufable. Not an official Rust project. Visits are counted without cookies.</span>
+      <span>Ferrust is a free, open source project by Prufable. It is not affiliated with the Rust Foundation. Visits are counted without cookies.</span>
       <a href={to('/glossary/')}>Glossary</a>
       <a href={to('/about/')}>About</a>
       <a href="https://github.com/Prufable/ferrust">Source on GitHub</a>
-      <button type="button" data-look-button>Switch light and dark</button>
+      <button type="button" data-look-button>Switch theme</button>
     </footer>
     <Search />
     <script>

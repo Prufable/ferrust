@@ -1,16 +1,16 @@
 ---
-title: How Ferrust works
-lead: Run Rust in this page, meet the compiler, and see what a chapter asks of you.
+title: Introduction
+lead: How the course is organised, how to run and edit the examples, and how to read a compiler error.
 minutes: 10
 sources:
 - The Rust Programming Language, Foreword and Introduction <https://doc.rust-lang.org/book/ch00-00-introduction.html>
 - Rust in the Browser, the compiler this site uses <https://github.com/ryancbuckley/rust-playground-inbrowser>
 ---
-You already know how to program. You know what a pointer is, why `delete` matters, and what a template error looks like. This course uses that. It starts each topic from what C++ does, shows where that goes wrong or costs something, and then shows what Rust does instead.
+This course teaches Rust to programmers who already know C++. It assumes that you understand pointers, destructors, RAII and templates. Each chapter introduces a topic by comparing it with the C++ equivalent, and then covers the Rust rules in detail.
 
-## Run something
+## Running the examples
 
-Press **Run**. Nothing is downloaded: the output was saved when this page was made.
+Press **Run** to see the output of this program. The output of every unmodified example is stored in the page, so nothing is downloaded.
 
 ```rust
 fn main() {
@@ -21,19 +21,19 @@ fn main() {
 }
 ```
 
-Now press **Edit**, change something, and run it again. This time your code has to be compiled, so the page offers to load the Rust compiler. That is the real `rustc`, built for the browser. It is a big download, once, and then it stays. Your code never leaves your machine.
+Press **Edit** to change the program. Modified code has to be compiled, so the page asks for permission to download the Rust compiler. This is `rustc` built for WebAssembly. The download is about 58 MB and happens once. Compilation takes place in your browser, and your code is not sent to a server.
 
-A few things to notice, coming from C++:
+Some differences from C++ are already visible:
 
 - `fn main()` needs no headers and returns nothing.
-- `let` creates a variable, and its type is worked out for you.
-- `println!` ends in `!` because it is a macro. It checks its arguments while compiling, so a wrong format is a compile error.
+- `let` declares a variable. The compiler infers its type.
+- `println!` ends in `!` because it is a macro. The format string is checked at compile time.
 
-## Let the compiler talk
+## Reading compiler errors
 
-Rust's compiler refuses far more programs than a C++ compiler does. Its messages are written to be read, so read them. This one is broken on purpose.
+The Rust compiler rejects many programs that a C++ compiler would accept. Its error messages describe the cause and often suggest a correction. The following program contains a deliberate error.
 
-```rust fails=E0384 title="A program with a mistake"
+```rust fails=E0384 title="Assigning twice to an immutable variable"
 fn main() {
     let tries = 1;
     println!("try {tries}");
@@ -42,25 +42,25 @@ fn main() {
 }
 ```
 
-It says what is wrong, where, and usually how to fix it. Press **Edit**, follow its advice, and run it.
+The message gives an error code, the location and a suggested fix. Press **Edit**, apply the suggestion, and run the program again.
 
 :::cpp
-Variables in C++ change unless you write `const`. In Rust they stay the same unless you write `mut`. Most variables never change, so the shorter form is the common case.
+C++ variables are mutable unless declared `const`. Rust variables are immutable unless declared `mut`.
 :::
 
-## What a chapter looks like
+## Structure of a chapter
 
-- **You know this from C++** notes connect a new idea to an old one.
-- **Lines beside the code** show who owns a value and who only borrows it. You will meet them in Part 2.
-- **The exact rule** gives the precise version, once you have the idea.
-- **Exercises** are checked by tests, in the page.
-- **Three questions** at the end, one of them from earlier.
+- **Comparison with C++** notes relate a Rust feature to its C++ counterpart.
+- **Ownership diagrams** show the lifetime of each value and borrow next to the code. They are introduced in Part 2.
+- **Precise definition** notes state the rule as the Rust Reference defines it.
+- **Exercises** are checked by unit tests that run in your browser.
+- **Review questions** close each chapter. One of them refers to an earlier chapter.
 
-Your progress and your code are kept in this browser. You can save them to a file from [your progress](/progress/).
+Your progress and your edits are stored in this browser. You can export them to a file from the [progress page](/progress/).
 
-## Your first exercise
+## Exercise
 
-An expression without a semicolon at the end of a function is what it returns. That is all you need here.
+A function returns the value of its final expression, provided that expression is not followed by a semicolon.
 
 ```rust exercise title="Double it"
 fn double(n: i32) -> i32 {
@@ -91,9 +91,9 @@ What must you write to be able to change a variable?
 + `let mut`
 - Nothing, variables can always change
 > Variables stay the same unless you ask for `mut`.
-Where is code that you edit on this page compiled?
+Where is code that you edit in this course compiled?
 - On a Ferrust server
 - On the Rust Playground
 + In your browser
-> The compiler is WebAssembly, running on your machine.
+> The compiler is a WebAssembly build of `rustc` that runs locally.
 ```

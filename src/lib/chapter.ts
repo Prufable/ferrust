@@ -126,10 +126,10 @@ export interface Chapter {
 }
 
 const NOTE_TITLES: Record<NoteBlock['kind'], string> = {
-  cpp: 'You know this from C++',
-  rule: 'The exact rule',
-  deep: 'Go deeper',
-  local: 'Try this on your own machine',
+  cpp: 'Comparison with C++',
+  rule: 'Precise definition',
+  deep: 'Further detail',
+  local: 'Requires a local installation',
 };
 
 /** Splits `rust fails=E0382 title="Two words"` into its words and settings. */
@@ -273,7 +273,7 @@ function parseFence(info: string, body: string, id: string): Block {
         items: body.split('\n').filter(Boolean),
       };
     case 'interleave':
-      return parseInterleave(body, id, title ?? 'Find the bad schedule');
+      return parseInterleave(body, id, title ?? 'Find a failing schedule');
     case 'quiz':
       return parseQuiz(body, id);
     case 'compare': {

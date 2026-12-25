@@ -60,7 +60,7 @@ export function Exercise({ block, html, solutionHtml, hintHtml }: Props) {
       <div className="row acts">
         {editing ? (
           <button type="button" className="btn main" onClick={runner.run} disabled={runner.busy}>
-            Check my answer
+            Run tests
           </button>
         ) : (
           <button type="button" className="btn main" onClick={() => setOpen(true)}>
@@ -78,7 +78,7 @@ export function Exercise({ block, html, solutionHtml, hintHtml }: Props) {
           onClick={() => setHelp(help === 'solution' ? null : 'solution')}
           aria-expanded={help === 'solution'}
         >
-          {help === 'solution' ? 'Hide the solution' : 'Solution'}
+          {help === 'solution' ? 'Hide solution' : 'Solution'}
         </button>
         {code !== block.starter && (
           <button
@@ -89,7 +89,7 @@ export function Exercise({ block, html, solutionHtml, hintHtml }: Props) {
               runner.clear();
             }}
           >
-            Start again
+            Reset
           </button>
         )}
       </div>

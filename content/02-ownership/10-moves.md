@@ -1,13 +1,13 @@
 ---
-title: Moves
-lead: In C++ a move leaves an object behind. In Rust it leaves nothing, and the compiler holds you to that.
+title: Ownership and moves
+lead: Each value has one owner. Assignment transfers ownership, and the compiler rejects any later use of the previous owner.
 minutes: 20
 sources:
 - The Rust Programming Language, 4.1 <https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html>
 - The Reference, Moved and copied types <https://doc.rust-lang.org/reference/expressions.html#moved-and-copied-types>
 - Crichton, Gray and Krishnamurthi, A Grounded Conceptual Model for Ownership Types in Rust, 2023 <https://cs.brown.edu/~sk/Publications/Papers/Published/cgk-grounded-model-rust-ownership/>
 ---
-Here is a C++ program that compiles without a warning on default settings, and reads a string it has given away.
+The following C++ code compiles without warnings by default, and reads a string after it has been moved from.
 
 ```cpp title="C++"
 std::string a = "oxide";
@@ -15,11 +15,11 @@ std::string b = std::move(a);
 std::cout << a.size();   // allowed: valid but unspecified
 ```
 
-`std::move` does not move anything. It is a cast that lets a move constructor run, and that constructor must leave `a` in some state that its destructor can handle. So a moved-from object is still an object. Nothing stops you from using it.
+`std::move` is a cast that allows the move constructor to be selected. The move constructor must leave `a` in a state that its destructor can handle, so a moved-from object still exists and can still be used.
 
-## Rust's answer
+## Ownership
 
-Every value has exactly one **owner**. Assigning a value, passing it to a function or returning it hands ownership over. After that, the old name cannot be used.
+Every value has exactly one **owner**. Assigning a value, passing it to a function or returning it transfers ownership. The previous owner can then no longer be used.
 
 ```life
 a own 2 5
@@ -34,46 +34,46 @@ fn main() {
     println!("{c}");
 }
 ---
-2: `a` owns the string. Its line starts here.
-3: `b` borrows it. Two thin lines mean a shared borrow: `a` still owns, and `b` may only look.
+2: `a` owns the string. Its line begins here.
+3: `b` borrows it. Two thin lines indicate a shared borrow: `a` remains the owner, and `b` has read-only access.
 4: This is the last use of `b`, so the borrow ends here, before the closing brace.
-5: The string moves to `c`. The line for `a` ends, and nothing is left behind to destroy.
+5: The string moves to `c`. The line for `a` ends, because `a` no longer holds a value.
 6: `c` is the only owner. Using `a` here would not compile.
 7: `c` goes out of scope and the buffer is freed, once.
 ```
 
-What happens in memory is what a good C++ move constructor does: three words are copied and the buffer stays put. The difference is what happens to the source.
+In memory, a move does the same work as an efficient C++ move constructor: three words are copied, and the heap buffer stays where it is. The difference is in the treatment of the source.
 
 ```memory title="Moving a String"
 > `a` is three words on the stack: a pointer, a length and a capacity. The text is on the heap.
 a: -> A | len 5 | cap 5
 [A] o | x | i | d | e
 ===
-> `let c = a` copies the three words. The text is not touched. `a` is not reset to null or empty: it is simply no longer a value, and no destructor will run for it.
+> `let c = a` copies the three words. The text is not touched. `a` is not reset to an empty state. It is treated as uninitialised, and no destructor runs for it.
 ~a: -> A | len 5 | cap 5
 +c: -> A | len 5 | cap 5
 [A] o | x | i | d | e
 ```
 
 ```compare
-// The class author writes this,
-// and must leave `other` usable.
+// Written by the class author, who must
+// leave `other` in a valid state.
 Buffer(Buffer&& other) noexcept
     : ptr(other.ptr) {
     other.ptr = nullptr;
 }
 ---
-// Nothing to write. A move is always
-// a plain copy of the bytes, it cannot
-// fail, and it runs no code of yours.
+// No code is required. A move is always
+// a bitwise copy. It cannot fail, and it
+// runs no user-defined code.
 struct Buffer {
     ptr: Box<[u8]>,
 }
 ```
 
-Because no code runs, a Rust move cannot throw. `Vec` never needs to ask whether a type is `noexcept` movable before it grows.
+Because a move runs no user-defined code, it cannot panic. `Vec` therefore needs no equivalent of the `noexcept` check that `std::vector` performs before it reallocates.
 
-## Break it
+## Use after move
 
 ```rust predict fails=E0382
 fn shout(s: String) -> String {
@@ -87,11 +87,11 @@ fn main() {
 }
 ```
 
-Passing `name` to `shout` moved it. Read the message: it names the line that moved the value, and the line that used it afterwards. There are three honest repairs, and which one is right depends on what you mean.
+Passing `name` to `shout` moves it. The error message shows where the value was moved and where it was used afterwards. There are three ways to correct the program:
 
-- `shout` only needs to look: take `&str` and call `shout(&name)`. This is usually the answer.
-- You need two independent strings: call `shout(name.clone())`, and pay for a copy that everyone can see.
-- You are finished with `name`: do not use it again.
+- If `shout` only reads the string, change its parameter to `&str` and call `shout(&name)`. This is the most common solution.
+- If two independent strings are required, call `shout(name.clone())`. The cost of the copy is then visible in the code.
+- If `name` is no longer required, remove the later use.
 
 ## Copy types
 
@@ -111,7 +111,7 @@ fn main() {
 }
 ```
 
-Remove `Copy` from the `derive` line and run it again. A type has to opt in, because adding `Copy` is a promise to everyone who uses it.
+Remove `Copy` from the `derive` line and run it again. A type does not implement `Copy` automatically, because adding or removing it affects all code that uses the type.
 
 ```rust predict fails=E0204
 #[derive(Clone, Copy)]
@@ -124,9 +124,9 @@ fn main() {}
 
 A type can only be `Copy` if all its parts are, and never if it has a destructor. Otherwise two owners would free the same memory.
 
-## Moving out of a place
+## Moving out of borrowed values
 
-A move needs somewhere it can leave a hole. A local variable is fine: the compiler tracks it. A place behind a reference is not, because whoever lent it expects it back whole.
+A value can be moved out of a local variable, because the compiler tracks whether the variable is initialised. It cannot be moved out of a borrowed place, because the owner requires the value to be complete when the borrow ends.
 
 ```rust fails=E0507
 struct Job {
@@ -143,15 +143,15 @@ fn main() {
 }
 ```
 
-The fix is to put something back at the same time. `std::mem::replace(&mut job.name, new)` swaps a value in and gives you the old one. `std::mem::take(&mut job.name)` does the same with the type's default, here an empty string. That is the C++ moved-from state, but asked for in the open.
+The solution is to store a replacement at the same time. `std::mem::replace(&mut job.name, new)` stores a new value and returns the old one. `std::mem::take(&mut job.name)` stores the default value of the type, in this case an empty string.
 
 :::rule
 Using a **place expression** (a variable, a field, a dereference) where a value is needed either copies or moves it: it copies if the type is `Copy`, and moves otherwise. After a move the place is uninitialised until it is assigned again. Only locals, temporaries, and fields of those that do not implement `Drop` can be moved out of, plus the contents of a `Box`.
 :::
 
-## Practice
+## Exercises
 
-```rust exercise title="Print both without cloning"
+```rust exercise title="Borrow instead of moving"
 fn describe(name: String) -> String {
     format!("{} has {} letters", name, name.len())
 }
@@ -180,7 +180,7 @@ pub fn both() -> (String, String) {
     }
 ```
 
-```rust exercise title="Take the finished jobs"
+```rust exercise title="Move a field out of a borrowed struct"
 pub struct Queue {
     done: Vec<String>,
 }
@@ -200,7 +200,7 @@ impl Queue {
     }
 }
 --- hint
-You cannot leave a hole in `self`. Which function in `std::mem` leaves the default value behind?
+Which function in `std::mem` leaves the default value in place?
 --- solution
 pub struct Queue {
     done: Vec<String>,
@@ -231,7 +231,7 @@ impl Queue {
 ```
 
 :::deep
-The paper listed below studied where learners' mental models of ownership go wrong, and found that seeing **permissions** change line by line helps. The lines on this page are a simpler relative of its drawings.
+The paper by Crichton, Gray and Krishnamurthi listed below studies common misconceptions about ownership. It proposes a model based on **permissions** that change from line to line. The diagrams in this course use a simplified form of that idea.
 :::
 
 ```quiz

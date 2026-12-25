@@ -14,7 +14,7 @@ export function Life({ block, lines, notes }: Props) {
   const kinds = [...new Set(block.lines.map((l) => l.kind))];
 
   return (
-    <section className="block" aria-label="Ownership, step by step">
+    <section className="block" aria-label="Ownership diagram">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: wide code scrolls, and keyboards need to reach it */}
       <div className="life" tabIndex={0}>
         <div
@@ -39,7 +39,6 @@ export function Life({ block, lines, notes }: Props) {
           {lines.map((html, i) => {
             const on = now?.line === i + 1 ? ' on' : '';
             return (
-              // biome-ignore lint/suspicious/noArrayIndexKey: lines never move
               <Fragment key={i}>
                 <span className={`n${on}`} style={{ gridArea: `${i + 2} / ${count + 1}` }}>
                   {i + 1}
@@ -86,7 +85,7 @@ export function Stepper({
   return (
     <div className="row acts">
       <button type="button" className="btn main" onClick={() => onStep((step + 1) % count)}>
-        {step === count - 1 ? 'Start again' : 'Next step'}
+        {step === count - 1 ? 'Restart' : 'Next step'}
       </button>
       <button type="button" className="btn" onClick={() => onStep(step - 1)} disabled={step === 0}>
         Back

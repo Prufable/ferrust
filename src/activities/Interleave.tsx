@@ -55,17 +55,19 @@ export function Interleave({ block, won }: Props) {
       <p className="say" role="status">
         {found ? (
           <>
-            <strong className="good">You found it.</strong> <Html html={won} />
+            <strong className="good">Failure reproduced.</strong> <Html html={won} />
           </>
         ) : over || stuck ? (
-          <strong>{stuck ? 'Nobody can move.' : 'No bug this time. Try another order.'}</strong>
+          <strong>
+            {stuck ? 'No thread can continue.' : 'This schedule does not fail. Try another order.'}
+          </strong>
         ) : (
-          <span className="soft">Choose which step runs next.</span>
+          <span className="soft">Select the step that runs next.</span>
         )}
       </p>
       <div className="row acts">
         <button type="button" className="btn" onClick={() => setS(begin(block))}>
-          Start again
+          Reset
         </button>
       </div>
     </section>

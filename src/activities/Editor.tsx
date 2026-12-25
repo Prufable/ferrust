@@ -15,7 +15,6 @@ export default function Editor({ code, label, onChange, onRun }: Props) {
   calls.current = { onChange, onRun };
   const editor = useRef<ReturnType<typeof mountEditor> | null>(null);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: made once; later code arrives below
   useEffect(() => {
     if (!box.current) return;
     editor.current = mountEditor(box.current, code, label, {
