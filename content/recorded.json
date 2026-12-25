@@ -1,0 +1,44 @@
+{
+ "5c9ab35e37ee6a82": {
+  "compiled": false,
+  "messages": "error[E0384]: cannot assign twice to immutable variable `tries`\n --> src/main.rs:4:5\n  |\n2 |     let tries = 1;\n  |         ----- first assignment to `tries`\n3 |     println!(\"try {tries}\");\n4 |     tries = 2;\n  |     ^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut tries = 1;\n  |         +++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0384`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "5d4728f2389e52e8": {
+  "compiled": false,
+  "messages": "error[E0204]: the trait `Copy` cannot be implemented for this type\n --> src/main.rs:2:8\n  |\n1 | #[derive(Clone, Copy)]\n  |                 ---- in this derive macro expansion\n2 | struct Label {\n  |        ^^^^^\n3 |     text: String,\n  |     ------------ this field does not implement `Copy`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0204`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "9bb3b9cea452e67b": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "0: C++\n1: Rust\n",
+  "stderr": "",
+  "code": 0
+ },
+ "bd2f5416ffcb91cb": {
+  "compiled": true,
+  "messages": "warning: fields `x` and `y` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Point {\n  |        ----- fields in this struct\n3 |     x: i32,\n  |     ^\n4 |     y: i32,\n  |     ^\n  |\n  = note: `Point` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "Point { x: 1, y: 2 } Point { x: 1, y: 2 }\n",
+  "stderr": "",
+  "code": 0
+ },
+ "f5d4d99c28b0ad16": {
+  "compiled": false,
+  "messages": "error[E0382]: borrow of moved value: `name`\n --> src/main.rs:8:16\n  |\n6 |     let name = String::from(\"ferris\");\n  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait\n7 |     let loud = shout(name);\n  |                      ---- value moved here\n8 |     println!(\"{name} {loud}\");\n  |                ^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `shout` to borrow instead if owning the value isn't necessary\n --> src/main.rs:1:13\n  |\n1 | fn shout(s: String) -> String {\n  |    -----    ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     let loud = shout(name.clone());\n  |                          ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "fac90261c8161743": {
+  "compiled": false,
+  "messages": "error[E0507]: cannot move out of `job.name` which is behind a mutable reference\n --> src/main.rs:6:5\n  |\n6 |     job.name\n  |     ^^^^^^^^ move occurs because `job.name` has type `String`, which does not implement the `Copy` trait\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     job.name.clone()\n  |             ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0507`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ }
+}
