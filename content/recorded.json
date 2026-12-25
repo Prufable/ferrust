@@ -104,6 +104,13 @@
   "stderr": "",
   "code": 1
  },
+ "18a3651253aaf6f5": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "10\n",
+  "stderr": "",
+  "code": 0
+ },
  "1aba1e786a478772": {
   "compiled": true,
   "messages": "",
@@ -150,6 +157,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "  1 iron\n  2 oxide\n  1 rust\n1 line\n",
+  "stderr": "",
+  "code": 0
+ },
+ "252f4d2fc5cd4cf1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "8 64\nSome(Stop) None [\"start\", \"stop\"]\n",
   "stderr": "",
   "code": 0
  },
@@ -213,6 +227,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "done\n",
+  "stderr": "",
+  "code": 0
+ },
+ "36d5578468750941": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "start\ninitialising\n2 iron\n",
   "stderr": "",
   "code": 0
  },
@@ -335,6 +356,13 @@
   "stderr": "",
   "code": 0
  },
+ "57d7c5ccf7e174a6": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "21 21 12\n",
+  "stderr": "",
+  "code": 0
+ },
  "593446ecd2beca10": {
   "compiled": true,
   "messages": "",
@@ -352,6 +380,13 @@
  "5b19fb8d69cf005f": {
   "compiled": false,
   "messages": "error[E0382]: use of moved value: `consume`\n --> src/main.rs:5:5\n  |\n4 |     consume();\n  |     --------- `consume` moved due to this call\n5 |     consume();\n  |     ^^^^^^^ value used here after move\n  |\nnote: closure cannot be invoked more than once because it moves the variable `name` out of its environment\n --> src/main.rs:3:27\n  |\n3 |     let consume = || drop(name);\n  |                           ^^^^\nnote: this value implements `FnOnce`, which causes it to be moved when called\n --> src/main.rs:4:5\n  |\n4 |     consume();\n  |     ^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "5bc15f9a5e7590a8": {
+  "compiled": false,
+  "messages": "error[E0277]: `{integer}` cannot be drawn\n  --> src/main.rs:14:10\n   |\n14 |     show(5);\n   |     ---- ^ the trait `Draw` is not implemented for `{integer}`\n   |     |\n   |     required by a bound introduced by this call\n   |\n   = note: implement `Draw`, or wrap the value in `Label`\nhelp: this trait has no implementations, consider adding one\n  --> src/main.rs:5:1\n   |\n 5 | trait Draw {\n   | ^^^^^^^^^^\nnote: required by a bound in `show`\n  --> src/main.rs:9:20\n   |\n 9 | fn show(item: impl Draw) {\n   |                    ^^^^ required by this bound in `show`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
@@ -398,6 +433,13 @@
   "stderr": "",
   "code": 1
  },
+ "63a08a01875d760d": {
+  "compiled": false,
+  "messages": "error[E0080]: evaluation panicked: the size must be a power of two\n --> src/main.rs:4:23\n  |\n4 |     const CHECK: () = assert!(N.is_power_of_two(), \"the size must be a power of two\");\n  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `Buffer::<100>::CHECK` failed here\n\nnote: erroneous constant encountered\n --> src/main.rs:7:17\n  |\n7 |         const { Self::CHECK };\n  |                 ^^^^^^^^^^^\n\nnote: erroneous constant encountered\n --> src/main.rs:7:9\n  |\n7 |         const { Self::CHECK };\n  |         ^^^^^^^^^^^^^^^^^^^^^\n\nnote: the above error was encountered while instantiating `fn Buffer::<100>::new`\n  --> src/main.rs:15:13\n   |\n15 |     let b = Buffer::<100>::new();\n   |             ^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0080`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "640a3950bd1651ff": {
   "compiled": true,
   "messages": "warning: fields `name` and `limits` are never read\n --> src/main.rs:5:5\n  |\n4 | struct Config {\n  |        ------ fields in this struct\n5 |     name: String,\n  |     ^^^^\n6 |     limits: Vec<u32>,\n  |     ^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
@@ -412,6 +454,13 @@
   "stderr": "",
   "code": 0
  },
+ "6a837491cfe27825": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "9\n",
+  "stderr": "",
+  "code": 0
+ },
  "6b207679466f8c14": {
   "compiled": true,
   "messages": "",
@@ -423,6 +472,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "RUST\n",
+  "stderr": "",
+  "code": 0
+ },
+ "6bb2be2f108b996e": {
+  "compiled": true,
+  "messages": "warning: mutation of an interior mutable `const` item with call to `fetch_add`\n --> src/main.rs:7:5\n  |\n7 |     SEPARATE.fetch_add(1, Relaxed);\n  |     --------^^^^^^^^^^^^^^^^^^^^^^\n  |     |\n  |     `SEPARATE` is a interior mutable `const` item of type `Atomic<u32>`\n  |\n  = note: each usage of a `const` item creates a new temporary\n  = note: only the temporaries and never the original `const SEPARATE` will be modified\n  = help: for more details on interior mutability see <https://doc.rust-lang.org/reference/interior-mutability.html>\n  = note: `#[warn(const_item_interior_mutations)]` on by default\nhelp: for a shared instance of `SEPARATE`, consider making it a `static` item instead\n  |\n3 - const SEPARATE: AtomicU32 = AtomicU32::new(0);\n3 + static SEPARATE: AtomicU32 = AtomicU32::new(0);\n  |\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "0 1\n",
   "stderr": "",
   "code": 0
  },
@@ -601,6 +657,13 @@
   "stderr": "",
   "code": 0
  },
+ "8a55ca7720579b7d": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "impl < T > Describe for Point < T > { const FIELDS : & 'static [& 'static str] = & [\"x\" , \"y\"] ; }\nDescribe supports only structs\n",
+  "stderr": "",
+  "code": 0
+ },
  "8afe72bda161a664": {
   "compiled": true,
   "messages": "",
@@ -776,6 +839,13 @@
   "stderr": "",
   "code": 0
  },
+ "b657d37a8c54c6a1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Item { display_name: \"bolt\", tags: [], price: Some(0.2) }\n{\"displayName\":\"bolt\",\"tags\":[]}\n",
+  "stderr": "",
+  "code": 0
+ },
  "b764b20018570a41": {
   "compiled": true,
   "messages": "",
@@ -787,6 +857,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "10 60\n5 30\n[3, 4]\n16 bytes\n",
+  "stderr": "",
+  "code": 0
+ },
+ "bafbfd3fe25465c3": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "cbf43926\n",
   "stderr": "",
   "code": 0
  },
@@ -899,6 +976,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "12\nreading the limit from \"twelve\": invalid digit found in string\nthe limit must not be zero\n",
+  "stderr": "",
+  "code": 0
+ },
+ "cc0392b1b53f48d0": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "true \"\\n\"\ndebug build\n",
   "stderr": "",
   "code": 0
  },
@@ -1160,6 +1244,13 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "fb7f289da6000439": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "36 2\n9\n",
+  "stderr": "",
+  "code": 0
  },
  "fbf51e948d2e2440": {
   "compiled": false,
