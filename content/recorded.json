@@ -195,6 +195,13 @@
   "stderr": "",
   "code": 0
  },
+ "290036269a684e81": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "the second version is faster: false\n",
+  "stderr": "",
+  "code": 0
+ },
  "290e3871b895b059": {
   "compiled": true,
   "messages": "",
@@ -370,6 +377,13 @@
   "stderr": "",
   "code": 1
  },
+ "518fd7e6cd582351": {
+  "compiled": false,
+  "messages": "error[E0599]: no method named `set_high` found for struct `Pin<Input>` in the current scope\n  --> src/main.rs:28:9\n   |\n 6 | struct Pin<Mode> {\n   | ---------------- method `set_high` not found for this struct\n...\n28 |     pin.set_high();\n   |         ^^^^^^^^ method not found in `Pin<Input>`\n   |\n   = note: the method was found for `Pin<Output>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "53258c4e2be4156d": {
   "compiled": false,
   "messages": "error[E0038]: the trait `Duplicate` is not dyn compatible\n  --> src/main.rs:12:20\n   |\n12 |     let d: Box<dyn Duplicate> = Box::new(1);\n   |                    ^^^^^^^^^ `Duplicate` is not dyn compatible\n   |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n  --> src/main.rs:2:28\n   |\n 1 | trait Duplicate {\n   |       --------- this trait is not dyn compatible...\n 2 |     fn duplicate(&self) -> Self;\n   |                            ^^^^ ...because method `duplicate` references the `Self` type in its return type\n   = help: consider moving `duplicate` to another trait\n   = help: only type `i32` implements `Duplicate`; consider using it directly instead.\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0038`.\n",
@@ -503,6 +517,13 @@
   "stderr": "",
   "code": 0
  },
+ "67a93df00dd6df09": {
+  "compiled": false,
+  "messages": "error[E0554]: `#![feature]` may not be used on the stable release channel\n --> src/main.rs:1:1\n  |\n1 | #![feature(try_blocks)]\n  | ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0554`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "6a837491cfe27825": {
   "compiled": true,
   "messages": "",
@@ -548,6 +569,13 @@
  "6de65c79da423bc8": {
   "compiled": false,
   "messages": "error: future cannot be sent between threads safely\n  --> src/main.rs:14:18\n   |\n14 |     require_send(task());\n   |                  ^^^^^^ future returned by `task` is not `Send`\n   |\n   = help: within `impl Future<Output = ()>`, the trait `Send` is not implemented for `Rc<i32>`\nnote: future is not `Send` as this value is used across an await\n  --> src/main.rs:7:12\n   |\n 6 |     let shared = Rc::new(1);\n   |         ------ has type `Rc<i32>` which is not `Send`\n 7 |     step().await;\n   |            ^^^^^ await occurs here, with `shared` maybe used later\nnote: required by a bound in `require_send`\n  --> src/main.rs:11:20\n   |\n11 | fn require_send<T: Send>(_: T) {}\n   |                    ^^^^ required by this bound in `require_send`\n\nerror: aborting due to 1 previous error\n\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "6e2262cd5fcf8357": {
+  "compiled": false,
+  "messages": "error[E0499]: cannot borrow `*map` as mutable more than once at a time\n  --> src/main.rs:7:13\n   |\n 3 |   fn get_or_insert(map: &mut HashMap<u32, String>, key: u32) -> &mut String {\n   |                         - let's call the lifetime of this reference `'1`\n 4 |       match map.get_mut(&key) {\n   |       -     --- first mutable borrow occurs here\n   |  _____|\n   | |\n 5 | |         Some(value) => value,\n 6 | |         None => {\n 7 | |             map.insert(key, String::new());\n   | |             ^^^ second mutable borrow occurs here\n...  |\n10 | |     }\n   | |_____- returning this value requires that `*map` is borrowed for `'1`\n\nerror[E0499]: cannot borrow `*map` as mutable more than once at a time\n  --> src/main.rs:8:13\n   |\n 3 |   fn get_or_insert(map: &mut HashMap<u32, String>, key: u32) -> &mut String {\n   |                         - let's call the lifetime of this reference `'1`\n 4 |       match map.get_mut(&key) {\n   |       -     --- first mutable borrow occurs here\n   |  _____|\n   | |\n 5 | |         Some(value) => value,\n 6 | |         None => {\n 7 | |             map.insert(key, String::new());\n 8 | |             map.get_mut(&key).unwrap()\n   | |             ^^^ second mutable borrow occurs here\n 9 | |         }\n10 | |     }\n   | |_____- returning this value requires that `*map` is borrowed for `'1`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0499`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
@@ -619,6 +647,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "1.2\n",
+  "stderr": "",
+  "code": 0
+ },
+ "7d4e6d8593a86261": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(\"rs\") None\n",
   "stderr": "",
   "code": 0
  },
@@ -1042,6 +1077,20 @@
   "stderr": "",
   "code": 0
  },
+ "c5969aaebe3a3a7a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "1001\n",
+  "stderr": "",
+  "code": 0
+ },
+ "c6d81be13eeffc75": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "237\n",
+  "stderr": "",
+  "code": 0
+ },
  "c93ba56ab635238e": {
   "compiled": false,
   "messages": "error[E0597]: `other` does not live long enough\n  --> src/main.rs:10:32\n   |\n 9 |         let other = String::from(\"oxide\");\n   |             ----- binding `other` declared here\n10 |         result = longer(&name, &other);\n   |                                ^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `other` dropped here while still borrowed\n12 |     println!(\"{result}\");\n   |                ------ borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0597`.\n",
@@ -1116,6 +1165,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "src/app/page\n",
+  "stderr": "",
+  "code": 0
+ },
+ "d193d220ba54ec7e": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "32 32 32\n",
   "stderr": "",
   "code": 0
  },
@@ -1223,6 +1279,13 @@
   "stdout": "None\n-2147483648\n2147483647\n(-2147483648, true)\n",
   "stderr": "",
   "code": 0
+ },
+ "e29aff8a106b6396": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "",
+  "stderr": "\nthread 'main' panicked at src/main.rs:2:5:\nattempt to add with overflow\n",
+  "code": 101
  },
  "e2d42ad4b47009d3": {
   "compiled": true,
