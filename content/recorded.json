@@ -13,12 +13,54 @@
   "stderr": "",
   "code": 0
  },
+ "0ea612079908bbeb": {
+  "compiled": false,
+  "messages": "error[E0716]: temporary value dropped while borrowed\n --> src/main.rs:2:22\n  |\n2 |     let name: &str = (String::from(\"ferrust\") + \".dev\").as_str();\n  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^         - temporary value is freed at the end of this statement\n  |                      |\n  |                      creates a temporary value which is freed while still in use\n3 |     println!(\"{name}\");\n  |                ---- borrow later used here\n  |\nhelp: consider using a `let` binding to create a longer lived value\n  |\n2 ~     let binding = (String::from(\"ferrust\") + \".dev\");\n3 ~     let name: &str = binding.as_str();\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0716`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "13aa410cbcfeacf9": {
+  "compiled": false,
+  "messages": "error[E0499]: cannot borrow `*map` as mutable more than once at a time\n --> src/main.rs:7:5\n  |\n3 | fn get_or_insert<'m>(map: &'m mut HashMap<u32, String>, key: u32) -> &'m mut String {\n  |                  -- lifetime `'m` defined here\n4 |     if let Some(value) = map.get_mut(&key) {\n  |                          --- first mutable borrow occurs here\n5 |         return value;\n  |                ----- returning this value requires that `*map` is borrowed for `'m`\n6 |     }\n7 |     map.insert(key, String::new());\n  |     ^^^ second mutable borrow occurs here\n\nerror[E0499]: cannot borrow `*map` as mutable more than once at a time\n --> src/main.rs:8:5\n  |\n3 | fn get_or_insert<'m>(map: &'m mut HashMap<u32, String>, key: u32) -> &'m mut String {\n  |                  -- lifetime `'m` defined here\n4 |     if let Some(value) = map.get_mut(&key) {\n  |                          --- first mutable borrow occurs here\n5 |         return value;\n  |                ----- returning this value requires that `*map` is borrowed for `'m`\n...\n8 |     map.get_mut(&key).unwrap()\n  |     ^^^ second mutable borrow occurs here\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0499`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "177e39b5c28429b9": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "closed\nafter drop\n",
+  "stderr": "",
+  "code": 0
+ },
+ "2274953a83360609": {
+  "compiled": false,
+  "messages": "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let first = &v[0];\n  |                  - immutable borrow occurs here\n4 |     v.push(4);\n  |     ^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{first}\");\n  |                ----- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0502`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "2836da2f699a5b34": {
   "compiled": true,
   "messages": "",
   "stdout": "2\n",
   "stderr": "",
   "code": 0
+ },
+ "300720e561992ae8": {
+  "compiled": false,
+  "messages": "error[E0277]: the type `str` cannot be indexed by `{integer}`\n --> src/main.rs:3:22\n  |\n3 |     let first = word[0];\n  |                      ^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `{integer}`\n  = note: you can use `.chars().nth()` or `.bytes().nth()`\n          for more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>\nhelp: `usize` implements trait `SliceIndex<T>`\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `String` to implement `Index<{integer}>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "308b0a11dfbbbc21": {
+  "compiled": false,
+  "messages": "error[E0515]: cannot return reference to local variable `text`\n --> src/main.rs:3:5\n  |\n3 |     &text\n  |     ^^^^^ returns a reference to data owned by the current function\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0515`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  },
  "3b6a8fbf3ac572d5": {
   "compiled": true,
@@ -34,10 +76,38 @@
   "stderr": "",
   "code": 0
  },
+ "4bef1ec524d7620b": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[1, 1]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "4ed40941200a7d80": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(\"let\") Some(\"x\")\n",
+  "stderr": "",
+  "code": 0
+ },
+ "4fd695f1742bde82": {
+  "compiled": false,
+  "messages": "error[E0040]: explicit use of destructor method\n  --> src/main.rs:11:7\n   |\n11 |     f.drop();\n   |       ^^^^ explicit destructor calls not allowed\n   |\nhelp: consider using `drop` function\n   |\n11 -     f.drop();\n11 +     drop(f);\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0040`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "5356abfb35e03b8a": {
   "compiled": true,
   "messages": "",
   "stdout": "top edge at 9\nleft click at 9,5\nletter q\nkey '\\n'\nnothing\n",
+  "stderr": "",
+  "code": 0
+ },
+ "59361400b7ed97f1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "lock first\nrelease first\nthe first lock is no longer held\nlock second\nthe second lock is still held\nrelease second\n",
   "stderr": "",
   "code": 0
  },
@@ -69,10 +139,45 @@
   "stderr": "",
   "code": 0
  },
+ "630a647a1ece7fba": {
+  "compiled": false,
+  "messages": "error[E0382]: use of moved value: `r`\n --> src/main.rs:7:5\n  |\n5 |     let r = &mut n;\n  |         - move occurs because `r` has type `&mut i32`, which does not implement the `Copy` trait\n6 |     consume(r);\n  |             - value moved here\n7 |     *r += 1;\n  |     ^^^^^^^ value used here after move\n  |\nhelp: consider creating a fresh reborrow of `r` here\n  |\n6 |     consume(&mut *r);\n  |             ++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "6d0c74594d417615": {
+  "compiled": false,
+  "messages": "error[E0106]: missing lifetime specifier\n --> src/main.rs:1:32\n  |\n1 | fn longer(a: &str, b: &str) -> &str {\n  |              ----     ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {\n  |          ++++     ++          ++          ++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0106`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "79439f88b11a9ee3": {
   "compiled": true,
   "messages": "",
   "stdout": "please wait\nsession a1b2\nerror 404\n",
+  "stderr": "",
+  "code": 0
+ },
+ "7d0dfbeb036d6e5e": {
+  "compiled": false,
+  "messages": "error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable\n  --> src/main.rs:13:13\n   |\n12 |           for p in &self.players {\n   |           -        -------------\n   |           |        |\n   |           |        immutable borrow occurs here\n   |  _________|        immutable borrow later used here\n   | |\n13 | |             self.note(p);\n   | |             ^^^^^^^^^^^^ mutable borrow occurs here\n14 | |         }\n   | |_________- this for loop borrows `*self` immutably, preventing mutation within its body\n   |\n   = help: consider using an index-based loop instead, or collecting modifications into a separate collection\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0502`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "7d3fe88215fd9a6d": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "1.2\n",
+  "stderr": "",
+  "code": 0
+ },
+ "8147ebd6627a0ef5": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "42\n",
   "stderr": "",
   "code": 0
  },
@@ -97,6 +202,13 @@
   "stderr": "\nthread 'main' panicked at src/main.rs:4:9:\nattempt to add with overflow\n",
   "code": 101
  },
+ "869e0565ba4c4258": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "18 bytes\n6 chars\nSome('न')\n\"न\"\n[224, 164, 168]\n",
+  "stderr": "",
+  "code": 0
+ },
  "8943b908789d3939": {
   "compiled": true,
   "messages": "",
@@ -108,6 +220,20 @@
   "compiled": true,
   "messages": "",
   "stdout": "200 Err(TryFromIntError(PosOverflow)) -56\n255 4294967295\n",
+  "stderr": "",
+  "code": 0
+ },
+ "91141549311723ff": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "end of inner scope\ndrop c\nend of main\ndrop b\ndrop a\n",
+  "stderr": "",
+  "code": 0
+ },
+ "929989e2f85a018c": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "7\n",
   "stderr": "",
   "code": 0
  },
@@ -146,6 +272,34 @@
   "stderr": "",
   "code": 1
  },
+ "acb049ab3361367c": {
+  "compiled": false,
+  "messages": "error[E0499]: cannot borrow `v` as mutable more than once at a time\n --> src/main.rs:4:18\n  |\n3 |     let a = &mut v[0];\n  |                  - first mutable borrow occurs here\n4 |     let b = &mut v[3];\n  |                  ^ second mutable borrow occurs here\n5 |     std::mem::swap(a, b);\n  |                    - first borrow later used here\n  |\n  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "b1b43c5752e995ec": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[10, 20, 2]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "b764b20018570a41": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "iron oxide, 10 bytes\na-b-c\n",
+  "stderr": "",
+  "code": 0
+ },
+ "b9f6579c3436e4ee": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "10 60\n5 30\n[3, 4]\n16 bytes\n",
+  "stderr": "",
+  "code": 0
+ },
  "bd2f5416ffcb91cb": {
   "compiled": true,
   "messages": "warning: fields `x` and `y` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Point {\n  |        ----- fields in this struct\n3 |     x: i32,\n  |     ^\n4 |     y: i32,\n  |     ^\n  |\n  = note: `Point` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
@@ -174,10 +328,38 @@
   "stderr": "",
   "code": 0
  },
+ "c93ba56ab635238e": {
+  "compiled": false,
+  "messages": "error[E0597]: `other` does not live long enough\n  --> src/main.rs:10:32\n   |\n 9 |         let other = String::from(\"oxide\");\n   |             ----- binding `other` declared here\n10 |         result = longer(&name, &other);\n   |                                ^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `other` dropped here while still borrowed\n12 |     println!(\"{result}\");\n   |                ------ borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0597`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "cb4d54e5c460ed98": {
   "compiled": true,
   "messages": "",
   "stdout": "8 8\n8 8\n4 8\n4 4\n4 4\n",
+  "stderr": "",
+  "code": 0
+ },
+ "cc7258e0793dcec3": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Ada: [3, 5]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "d18fc590be73f14f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "src/app/page\n",
+  "stderr": "",
+  "code": 0
+ },
+ "d8eb520e8772444f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "9 2\n",
   "stderr": "",
   "code": 0
  },
@@ -188,6 +370,13 @@
   "stderr": "",
   "code": 1
  },
+ "db79027373b4f133": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(20) None\n",
+  "stderr": "\nthread 'main' panicked at src/main.rs:4:21:\nindex out of bounds: the len is 3 but the index is 7\n",
+  "code": 101
+ },
  "dc72f5cde13ae1e3": {
   "compiled": true,
   "messages": "",
@@ -195,10 +384,24 @@
   "stderr": "",
   "code": 0
  },
+ "e04accbfe809cd02": {
+  "compiled": false,
+  "messages": "error[E0509]: cannot move out of type `Session`, which implements the `Drop` trait\n  --> src/main.rs:14:17\n   |\n14 |     let token = s.token;\n   |                 ^^^^^^^\n   |                 |\n   |                 cannot move out of here\n   |                 move occurs because `s.token` has type `String`, which does not implement the `Copy` trait\n   |\nhelp: consider borrowing here\n   |\n14 |     let token = &s.token;\n   |                 +\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n14 |     let token = s.token.clone();\n   |                        ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0509`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "e05835d34192916a": {
   "compiled": true,
   "messages": "",
   "stdout": "None\n-2147483648\n2147483647\n(-2147483648, true)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "e2d42ad4b47009d3": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[4, 2, 3, 1]\n[4, 3, 2, 1]\n",
   "stderr": "",
   "code": 0
  },
@@ -250,6 +453,13 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "fc0eacb766241b39": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "GBH AL\n",
+  "stderr": "",
+  "code": 0
  },
  "fddea2bdf731699e": {
   "compiled": true,
