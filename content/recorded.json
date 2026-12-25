@@ -34,6 +34,20 @@
   "stderr": "",
   "code": 0
  },
+ "085c5d9b8545a845": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[2, 4, 6]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "091f728405150715": {
+  "compiled": false,
+  "messages": "error[E0597]: `local` does not live long enough\n  --> src/main.rs:9:27\n   |\n 6 |     let mut text: &'static str = \"static\";\n   |                   ------------ type annotation requires that `local` is borrowed for `'static`\n 7 |     {\n 8 |         let local = String::from(\"local\");\n   |             ----- binding `local` declared here\n 9 |         assign(&mut text, &local);\n   |                           ^^^^^^ borrowed value does not live long enough\n10 |     }\n   |     - `local` dropped here while still borrowed\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0597`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "09b3cbc6d19eb146": {
   "compiled": false,
   "messages": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn square(n: i32) -> i32 {\n  |    ------            ^^^ expected `i32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     n * n;\n  |          - help: remove this semicolon to return this value\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
@@ -87,6 +101,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "waiting\nfinished\n",
+  "stderr": "",
+  "code": 0
+ },
+ "15ffb976688f6083": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "1000000 elements, 0 bytes\n",
   "stderr": "",
   "code": 0
  },
@@ -342,6 +363,13 @@
   "stderr": "",
   "code": 1
  },
+ "5039ab385a2303fb": {
+  "compiled": false,
+  "messages": "error[E0597]: `text` does not live long enough\n  --> src/main.rs:12:27\n   |\n11 |     let text = String::from(\"temporary\");\n   |         ---- binding `text` declared here\n12 |     inspector = Inspector(&text);\n   |                           ^^^^^ borrowed value does not live long enough\n13 | }\n   | -\n   | |\n   | `text` dropped here while still borrowed\n   | borrow might be used here, when `inspector` is dropped and runs the `Drop` code for type `Inspector`\n   |\n   = note: values in a scope are dropped in the opposite order they are defined\n\nwarning: variable `inspector` is assigned to, but never used\n  --> src/main.rs:10:9\n   |\n10 |     let inspector;\n   |         ^^^^^^^^^\n   |\n   = note: consider using `_inspector` instead\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: value assigned to `inspector` is never read\n  --> src/main.rs:12:5\n   |\n12 |     inspector = Inspector(&text);\n   |     ^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0597`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "53258c4e2be4156d": {
   "compiled": false,
   "messages": "error[E0038]: the trait `Duplicate` is not dyn compatible\n  --> src/main.rs:12:20\n   |\n12 |     let d: Box<dyn Duplicate> = Box::new(1);\n   |                    ^^^^^^^^^ `Duplicate` is not dyn compatible\n   |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n  --> src/main.rs:2:28\n   |\n 1 | trait Duplicate {\n   |       --------- this trait is not dyn compatible...\n 2 |     fn duplicate(&self) -> Self;\n   |                            ^^^^ ...because method `duplicate` references the `Self` type in its return type\n   = help: consider moving `duplicate` to another trait\n   = help: only type `i32` implements `Duplicate`; consider using it directly instead.\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0038`.\n",
@@ -353,6 +381,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "top edge at 9\nleft click at 9,5\nletter q\nkey '\\n'\nnothing\n",
+  "stderr": "",
+  "code": 0
+ },
+ "55ab885b2af765c9": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[0, 1, 4, 9, 16, 25]\n",
   "stderr": "",
   "code": 0
  },
@@ -391,6 +426,13 @@
   "stderr": "",
   "code": 1
  },
+ "5c0f6ceec792e3e5": {
+  "compiled": true,
+  "messages": "warning: variants `Ready`, `Waiting`, and `Failed` are never constructed\n --> src/main.rs:4:5\n  |\n3 | enum Status {\n  |      ------ variants in this enum\n4 |     Ready(bool),\n  |     ^^^^^\n5 |     Waiting,\n  |     ^^^^^^^\n6 |     Failed,\n  |     ^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "&u8 8, Option<&u8> 8\nu32 4, Option<u32> 8\nOption<NonZeroU32> 4\nOption<char> 4\nStatus 1\n",
+  "stderr": "",
+  "code": 0
+ },
  "5c9ab35e37ee6a82": {
   "compiled": false,
   "messages": "error[E0384]: cannot assign twice to immutable variable `tries`\n --> src/main.rs:4:5\n  |\n2 |     let tries = 1;\n  |         ----- first assignment to `tries`\n3 |     println!(\"try {tries}\");\n4 |     tries = 2;\n  |     ^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut tries = 1;\n  |         +++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0384`.\n",
@@ -416,6 +458,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "5000050000\n",
+  "stderr": "",
+  "code": 0
+ },
+ "608d4c6332bda9a3": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "5 5\n19\n",
   "stderr": "",
   "code": 0
  },
@@ -622,6 +671,13 @@
   "stderr": "\nthread 'main' panicked at src/main.rs:4:9:\nattempt to add with overflow\n",
   "code": 101
  },
+ "860bae635bac3ad8": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(4) None\n",
+  "stderr": "",
+  "code": 0
+ },
  "869e0565ba4c4258": {
   "compiled": true,
   "messages": "",
@@ -661,6 +717,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "impl < T > Describe for Point < T > { const FIELDS : & 'static [& 'static str] = & [\"x\" , \"y\"] ; }\nDescribe supports only structs\n",
+  "stderr": "",
+  "code": 0
+ },
+ "8ac9b523ad0b765e": {
+  "compiled": true,
+  "messages": "warning: fields `a`, `b`, and `c` are never read\n --> src/main.rs:2:5\n  |\n1 | struct Default1 {\n  |        -------- fields in this struct\n2 |     a: u8,\n  |     ^\n3 |     b: u32,\n  |     ^\n4 |     c: u8,\n  |     ^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "Rust: 8  C: 12\nalignment 4\n",
   "stderr": "",
   "code": 0
  },
@@ -741,6 +804,13 @@
   "stderr": "",
   "code": 0
  },
+ "997c862937dbf263": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "tag 1\nvalue 7\n",
+  "stderr": "",
+  "code": 0
+ },
  "9b7888c28a67169a": {
   "compiled": true,
   "messages": "",
@@ -797,6 +867,13 @@
   "stderr": "",
   "code": 0
  },
+ "aa66d9d25187fbf5": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "iron\n",
+  "stderr": "",
+  "code": 0
+ },
  "aa701a7b58cce31b": {
   "compiled": true,
   "messages": "",
@@ -832,6 +909,13 @@
   "stderr": "",
   "code": 0
  },
+ "b3a2be988052eaf1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "30 21\n[30, 21, 10, 99]\n",
+  "stderr": "",
+  "code": 0
+ },
  "b3e3f2d0b48f2b52": {
   "compiled": true,
   "messages": "",
@@ -850,6 +934,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "iron oxide, 10 bytes\na-b-c\n",
+  "stderr": "",
+  "code": 0
+ },
+ "b84b3bbb0c575a64": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "10\n",
   "stderr": "",
   "code": 0
  },
@@ -1007,6 +1098,13 @@
   "stderr": "",
   "code": 0
  },
+ "ce6c7ac45694c695": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[\"iron\", \"oxide\", \"steel\", \"zinc\"]\nSome(\"zinc\")\n1000 true\n",
+  "stderr": "",
+  "code": 0
+ },
  "ce8ce083cffe32cb": {
   "compiled": true,
   "messages": "",
@@ -1070,6 +1168,13 @@
   "stderr": "",
   "code": 0
  },
+ "db1ee8e1c9bbdd72": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "6\n",
+  "stderr": "",
+  "code": 0
+ },
  "db59c3b6e4f49d0e": {
   "compiled": false,
   "messages": "error[E0004]: non-exhaustive patterns: `Signal::Amber` not covered\n  --> src/main.rs:8:11\n   |\n 8 |     match s {\n   |           ^ pattern `Signal::Amber` not covered\n   |\nnote: `Signal` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Signal {\n   |      ^^^^^^\n 2 |     Red,\n 3 |     Amber,\n   |     ----- not covered\n   = note: the matched value is of type `Signal`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n10 ~         Signal::Green => true,\n11 ~         Signal::Amber => todo!(),\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0004`.\n",
@@ -1090,6 +1195,13 @@
   "stdout": "111 steps\n3 2 1 0 \n7 x 6\n",
   "stderr": "",
   "code": 0
+ },
+ "e00b60b1191812e8": {
+  "compiled": false,
+  "messages": "warning: unnecessary `unsafe` block\n --> src/main.rs:3:5\n  |\n3 |     unsafe {\n  |     ^^^^^^ unnecessary `unsafe` block\n  |\n  = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0499]: cannot borrow `n` as mutable more than once at a time\n --> src/main.rs:5:17\n  |\n4 |         let a = &mut n;\n  |                 ------ first mutable borrow occurs here\n5 |         let b = &mut n;\n  |                 ^^^^^^ second mutable borrow occurs here\n6 |         *a += 1;\n  |         ------- first borrow later used here\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\nFor more information about this error, try `rustc --explain E0499`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  },
  "e03410cbebdc8d33": {
   "compiled": true,
@@ -1147,6 +1259,13 @@
   "stderr": "",
   "code": 0
  },
+ "ed78bc6cc5e78ba5": {
+  "compiled": false,
+  "messages": "error[E0793]: reference to field of packed struct is unaligned\n  --> src/main.rs:10:13\n   |\n10 |     let r = &h.length;\n   |             ^^^^^^^^^\n   |\n   = note: this struct is 1-byte aligned, but the type of this field may require higher alignment\n   = note: creating a misaligned reference is undefined behavior (even if that reference is never dereferenced)\n   = help: copy the field contents to a local variable, or replace the reference with a raw pointer and use `read_unaligned`/`write_unaligned` (loads and stores via `*p` must be properly aligned even when using raw pointers)\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0793`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "edfb9c839b3aaf2c": {
   "compiled": false,
   "messages": "error[E0733]: recursion in an async fn requires boxing\n --> src/main.rs:1:1\n  |\n1 | async fn count(n: u32) -> u32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2 |     if n == 0 { 0 } else { 1 + count(n - 1).await }\n  |                                ------------------ recursive call here\n  |\n  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0733`.\n",
@@ -1164,6 +1283,13 @@
  "ef36be634499acd3": {
   "compiled": false,
   "messages": "error[E0463]: can't find crate for `thiserror`\n --> src/main.rs:1:5\n  |\n1 | use thiserror::Error;\n  |     ^^^^^^^^^ can't find crate\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0463`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "f0de5dc88e1a8b77": {
+  "compiled": false,
+  "messages": "error[E0392]: lifetime parameter `'a` is never used\n --> src/main.rs:1:13\n  |\n1 | struct Iter<'a, T> {\n  |             ^^ unused lifetime parameter\n  |\n  = help: consider removing `'a`, referring to it in a field, or using a marker such as `PhantomData`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0392`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
@@ -1270,6 +1396,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "10 Ok(Low) Err(7)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "feb725921eec9243": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "42\n-1\n",
   "stderr": "",
   "code": 0
  },
