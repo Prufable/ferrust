@@ -1,0 +1,52 @@
+{
+  "name": "ferrust",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Rust course for C++ programmers, with examples you can edit and run in the browser.",
+  "homepage": "https://prufable.github.io/ferrust/",
+  "repository": "github:Prufable/ferrust",
+  "license": "(MIT OR Apache-2.0) AND CC-BY-4.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "toolchain": "node tools/toolchain.ts",
+    "dev": "astro dev",
+    "record": "node tools/record.ts",
+    "test": "node --test tests/*.test.ts",
+    "lint": "biome check .",
+    "types": "tsc --noEmit",
+    "build": "astro build && pagefind --site dist",
+    "preview": "node tools/serve.ts",
+    "check": "npm run lint && npm run types && npm test && npm run record -- --verify && npm run build",
+    "check:browser": "node tools/browser-check.ts",
+    "deploy": "node tools/deploy.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/google-sans-code": "^5.3.3",
+    "@fontsource-variable/sn-pro": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "astro": "^7.5.3",
+    "codemirror": "^6.0.2",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "pagefind": "^1.6.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
