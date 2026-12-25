@@ -1,0 +1,88 @@
+---
+import '@fontsource-variable/google-sans-code/wght.css';
+import '@fontsource-variable/sn-pro/wght.css';
+import '../styles/site.css';
+import Mark from '../components/Mark.astro';
+import Search from '../components/Search.astro';
+import { to } from '../lib/url.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Shown beside the logo on chapters. */
+  where?: string;
+}
+const { title, description, where } = Astro.props;
+const here = Astro.url.pathname;
+const links = [
+  ['/chapters/', 'Chapters'],
+  ['/playground/', 'Playground'],
+  ['/cpp/', 'C++ to Rust'],
+  ['/library/', 'Library'],
+  ['/progress/', 'Your progress'],
+];
+const name = title === 'Ferrust' ? title : `${title} · Ferrust`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={to('/icon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1218" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      try {
+        const look = localStorage.getItem('ferrust.look');
+        if (look) document.documentElement.dataset.look = look;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <header class="top" data-pagefind-ignore>
+      <a class="logo" href={to('/')}><Mark />Ferrust</a>
+      <span class="where">{where}</span>
+      <nav aria-label="Main">
+        {links.map(([href, label]) => (
+          <a href={to(href)} aria-current={here === to(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <button type="button" data-open-search>Search</button>
+    </header>
+    <slot name="under-header" />
+    <main id="main"><slot /></main>
+    <footer class="foot" data-pagefind-ignore>
+      <span>Free and open source, by Prufable. Not an official Rust project. Visits are counted without cookies.</span>
+      <a href={to('/glossary/')}>Glossary</a>
+      <a href={to('/about/')}>About</a>
+      <a href="https://github.com/Prufable/ferrust">Source on GitHub</a>
+      <button type="button" data-look-button>Switch light and dark</button>
+    </footer>
+    <Search />
+    <script>
+      import { count } from '../lib/visits.ts';
+      import { returnToActivity } from '../runner/resume.ts';
+
+      void count();
+      returnToActivity();
+      document.querySelector('[data-look-button]')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark = root.dataset.look
+          ? root.dataset.look === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.look = dark ? 'light' : 'dark';
+        try {
+          localStorage.setItem('ferrust.look', root.dataset.look);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

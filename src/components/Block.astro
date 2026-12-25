@@ -1,0 +1,45 @@
+---
+import Activity from '../activities/Activity.tsx';
+import { toActivity } from '../lib/activity.ts';
+import type { Block } from '../lib/chapter.ts';
+import { highlight, markdown } from '../lib/html.ts';
+
+interface Props {
+  block: Block;
+}
+const { block } = Astro.props;
+const activity = toActivity(block);
+---
+
+{activity && <Activity client:visible={{ rootMargin: '400px' }} activity={activity} />}
+{block.type === 'prose' && <div class="prose" set:html={markdown(block.markdown)} />}
+{
+  block.type === 'note' && (
+    <aside class={`note ${block.kind}`}>
+      <strong>{block.title}</strong>
+      <div class="prose" set:html={markdown(block.markdown)} />
+    </aside>
+  )
+}
+{
+  block.type === 'code' && (
+    <figure class="plain">
+      {block.title && <figcaption>{block.title}</figcaption>}
+      <pre tabindex="0"><code set:html={highlight(block.code, block.lang)} /></pre>
+    </figure>
+  )
+}
+{
+  block.type === 'compare' && (
+    <div class="compare">
+      <figure class="plain">
+        <figcaption>C++</figcaption>
+        <pre tabindex="0"><code set:html={highlight(block.cpp, 'cpp')} /></pre>
+      </figure>
+      <figure class="plain">
+        <figcaption>Rust</figcaption>
+        <pre tabindex="0"><code set:html={highlight(block.rust, 'rust')} /></pre>
+      </figure>
+    </div>
+  )
+}

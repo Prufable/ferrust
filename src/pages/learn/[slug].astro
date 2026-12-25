@@ -1,0 +1,45 @@
+---
+import Block from '../../components/Block.astro';
+import { Strip } from '../../components/CourseMap.tsx';
+import Finish from '../../components/Finish.tsx';
+import Page from '../../layouts/Page.astro';
+import type { Chapter } from '../../lib/chapter.ts';
+import { chapterLinks, chapters, PARTS } from '../../lib/course.ts';
+import { inline } from '../../lib/html.ts';
+
+export const getStaticPaths = () =>
+  chapters.map((chapter) => ({ params: { slug: chapter.slug }, props: { chapter } }));
+
+const { chapter } = Astro.props as { chapter: Chapter };
+const next = chapterLinks.find((c) => c.number === chapter.number + 1) ?? null;
+const plain = (s: string) => s.replaceAll('`', '');
+---
+
+<Page
+  title={plain(chapter.title)}
+  description={plain(chapter.lead)}
+  where={`Part ${chapter.part}, ${PARTS[chapter.part].name}`}
+>
+  <Strip slot="under-header" client:load chapters={chapterLinks} now={chapter.slug} />
+  <article class="chapter" data-pagefind-body>
+    <header class="opening">
+      <div class="big" data-pagefind-ignore>{chapter.number}</div>
+      <div class="head">
+        <h1 set:html={inline(chapter.title)} />
+        <p class="lead" set:html={inline(chapter.lead)} />
+      </div>
+    </header>
+    {chapter.blocks.map((block) => <Block block={block} />)}
+    <footer class="sources">
+      <p>Read the sources:</p>
+      <ul>
+        {chapter.sources.map((s) => (
+          <li>
+            <a href={s.url}>{s.title}</a>
+          </li>
+        ))}
+      </ul>
+    </footer>
+    <Finish client:load slug={chapter.slug} next={next} />
+  </article>
+</Page>

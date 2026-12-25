@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { to } from '../lib/url.ts';
+---
+
+<Page title="Page not found" description="There is no page here.">
+  <div class="page">
+    <div class="head">
+      <h1>There is no page here</h1>
+      <p class="lead">It may have moved. <a href={to('/chapters/')}>See all chapters</a>, or search from the top of the page.</p>
+    </div>
+  </div>
+</Page>

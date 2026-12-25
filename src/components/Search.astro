@@ -1,0 +1,73 @@
+---
+import { to } from '../lib/url.ts';
+---
+
+<dialog class="search" aria-label="Search" data-search={to('/pagefind/pagefind.js')}>
+  <form method="dialog" class="row" style="flex-wrap: nowrap">
+    <label class="sr" for="search-field">Search Ferrust</label>
+    <input class="field" id="search-field" type="search" placeholder="Search chapters, errors and terms" autocomplete="off" />
+    <button class="btn quiet">Close</button>
+  </form>
+  <p class="soft" role="status" data-status></p>
+  <ol class="results"></ol>
+</dialog>
+
+<script>
+  interface Hit {
+    url: string;
+    excerpt: string;
+    meta: { title: string };
+  }
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.search');
+  const field = dialog?.querySelector('input');
+  const list = dialog?.querySelector('ol');
+  const status = dialog?.querySelector('[data-status]');
+  let index: { debouncedSearch(q: string): Promise<{ results: { data(): Promise<Hit> }[] } | null> } | undefined;
+
+  function open() {
+    dialog?.showModal();
+    field?.select();
+  }
+  document.querySelector('[data-open-search]')?.addEventListener('click', open);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      open();
+    }
+  });
+  dialog?.addEventListener('click', (e) => e.target === dialog && dialog.close());
+
+  field?.addEventListener('input', async () => {
+    if (!list || !status || !dialog) return;
+    const query = field.value.trim();
+    if (!query) {
+      list.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+    try {
+      index ??= await import(/* @vite-ignore */ dialog.dataset.search as string);
+    } catch {
+      status.textContent = 'Search only works on the finished site.';
+      return;
+    }
+    const found = await index?.debouncedSearch(query);
+    if (!found) return;
+    const hits = await Promise.all(found.results.slice(0, 8).map((r) => r.data()));
+    status.textContent = hits.length ? '' : `Nothing found for “${query}”.`;
+    list.replaceChildren(
+      ...hits.map((hit) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = hit.url;
+        link.textContent = hit.meta.title;
+        link.style.fontWeight = '600';
+        const text = document.createElement('p');
+        // Pagefind escapes the page's text and only adds <mark>.
+        text.innerHTML = hit.excerpt;
+        item.append(link, text);
+        return item;
+      }),
+    );
+  });
+</script>

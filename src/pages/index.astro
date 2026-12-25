@@ -1,0 +1,38 @@
+---
+import { CourseMap, StartButtons } from '../components/CourseMap.tsx';
+import Page from '../layouts/Page.astro';
+import { chapterLinks, PARTS } from '../lib/course.ts';
+---
+
+<Page
+  title="Ferrust"
+  description="A free, interactive Rust course for C++ programmers. Edit and run every example in the page."
+>
+  <div class="page">
+    <div class="hero">
+      <div>
+        <h1>Rust, for people who already know C++</h1>
+        <p class="lead">
+          From your first move to building a lock, an executor and a proof. Examples run right in the page, on your own
+          machine.
+        </p>
+      </div>
+      <StartButtons client:load chapters={chapterLinks} />
+    </div>
+    <CourseMap client:load chapters={chapterLinks} parts={PARTS} />
+    <div class="points">
+      <div>
+        <h2>See who owns what</h2>
+        <p class="soft">Lines beside the code show where each value starts, who borrows it, and where it ends.</p>
+      </div>
+      <div>
+        <h2>Break it, then repair it</h2>
+        <p class="soft">Exercises use the real Rust compiler, so you get the real errors, and real tests.</p>
+      </div>
+      <div>
+        <h2>Go all the way down</h2>
+        <p class="soft">The later parts cover what the Reference and the Rustonomicon cover, with the papers behind them.</p>
+      </div>
+    </div>
+  </div>
+</Page>
