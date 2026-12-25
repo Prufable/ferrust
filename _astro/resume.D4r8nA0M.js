@@ -1,0 +1,1 @@
+var e=`ferrust.resume`;function t(){let t=sessionStorage.getItem(e);t&&(history.scrollRestoration=`manual`,document.getElementById(t)?.scrollIntoView({block:`center`}))}export{t as n,e as t};

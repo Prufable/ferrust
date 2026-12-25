@@ -1,0 +1,1 @@
+import{t}from"./visits.CxnVn2s_.js";import{n as e}from"./resume.D4r8nA0M.js";t(),e(),document.querySelector(`[data-look-button]`)?.addEventListener(`click`,()=>{let t=document.documentElement,e=t.dataset.look?t.dataset.look===`dark`:matchMedia(`(prefers-color-scheme: dark)`).matches;t.dataset.look=e?`light`:`dark`;try{localStorage.setItem(`ferrust.look`,t.dataset.look)}catch{}});

@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projects · Ferrust</title><meta name="description" content="Six optional projects that combine the material of several parts. They are developed locally with Cargo."><link rel="icon" href="/ferrust/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://prufable.github.io/ferrust/projects/"><meta property="og:title" content="Projects · Ferrust"><meta property="og:description" content="Six optional projects that combine the material of several parts. They are developed locally with Cargo."><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1218" media="(prefers-color-scheme: dark)"><script>
+      try {
+        const look = localStorage.getItem('ferrust.look');
+        if (look) document.documentElement.dataset.look = look;
+      } catch {}
+    </script><link rel="stylesheet" href="/ferrust/_astro/Page.Dma8fyXI.css"></head><body><a class="skip" href="#main">Skip to the page</a><header class="top" data-pagefind-ignore><a class="logo" href="/ferrust/"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 1V27M9 1V6M9 12V17M15 1V6M15 12V17M21 1V6" stroke="currentColor" stroke-width="3.4"></path></svg>Ferrust</a><span class="where"></span><nav aria-label="Main"><a href="/ferrust/chapters/">Chapters</a><a href="/ferrust/playground/">Playground</a><a href="/ferrust/cpp/">C++ to Rust</a><a href="/ferrust/library/">Library</a><a href="/ferrust/progress/">Progress</a></nav><button type="button" data-open-search>Search</button></header><main id="main"><div class="page" data-pagefind-body><div class="head"><h1>Projects</h1><p class="lead">Six optional projects that combine the material of several parts. They are developed locally with Cargo.</p></div><div class="prose"><h2 id="1-text-search-tool">1. Text search tool</h2>
+<p><strong>After part 4.</strong> A command-line program that searches files for a text, similar to <code>grep</code>.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li><code>find PATTERN FILE...</code> prints each matching line with its file name and line number.</li>
+<li>Without files, it reads standard input.</li>
+<li>The option <code>-i</code> ignores case, <code>-c</code> prints only the number of matches, and <code>-r</code> searches directories recursively.</li>
+<li>An unreadable file produces a message on standard error, and the search continues.</li>
+<li>The exit code is 0 for at least one match, 1 for no match and 2 for an error.</li>
+</ol>
+<h3 id="suggested-approach">Suggested approach</h3>
+<ul>
+<li>Separate the search from input and output: <code>fn search&lt;&#39;a&gt;(text: &amp;&#39;a str, options: &amp;Options) -&gt; impl Iterator&lt;Item = Match&lt;&#39;a&gt;&gt;</code>.</li>
+<li>Define an error type with <code>thiserror</code>, or use <code>anyhow</code> in <code>main</code>.</li>
+<li>Lock standard output once, and use a <code>BufWriter</code>.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<p>Write tests for the search function with empty input, a last line without a line break, and non-ASCII text. Compare the output with that of <code>grep -n</code> for a larger directory.</p>
+<p>Related chapters: <a href="/ferrust/learn/errors/">24</a>, <a href="/ferrust/learn/text/">28</a>, <a href="/ferrust/learn/io/">29</a></p>
+<h2 id="2-a-tested-library">2. A tested library</h2>
+<p><strong>After part 5.</strong> A small crate with a complete public interface, for example an interval set: a set of integers stored as sorted ranges that do not overlap.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li><code>insert(range)</code>, <code>remove(range)</code>, <code>contains(n)</code>, <code>iter()</code> and <code>len()</code>.</li>
+<li>Adjacent and overlapping ranges are merged.</li>
+<li>Implementations of <code>FromIterator</code>, <code>Extend</code>, <code>IntoIterator</code>, <code>Debug</code>, <code>Clone</code>, <code>PartialEq</code> and <code>Default</code>.</li>
+<li>An optional feature <code>serde</code>.</li>
+<li>Documentation with a tested example for each public function.</li>
+</ol>
+<h3 id="suggested-approach">Suggested approach</h3>
+<ul>
+<li>Store the ranges in a <code>Vec&lt;Range&lt;u64&gt;&gt;</code> and state the invariant at the field.</li>
+<li>Find positions with <code>partition_point</code>.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<p>Use <code>proptest</code> to compare all operations with a <code>BTreeSet&lt;u64&gt;</code> as a model. <code>cargo clippy -- -W clippy::pedantic</code>, <code>cargo doc</code> and <code>cargo semver-checks</code> should report no problems.</p>
+<p>Related chapters: <a href="/ferrust/learn/testing/">31</a>, <a href="/ferrust/learn/rustdoc/">32</a>, <a href="/ferrust/learn/api/">34</a></p>
+<h2 id="3-thread-pool">3. Thread pool</h2>
+<p><strong>After part 6.</strong> A pool with a fixed number of threads that executes tasks and returns their results.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li><code>Pool::new(n)</code> starts the threads. <code>pool.run(f)</code> returns a handle, and <code>handle.wait()</code> returns the result.</li>
+<li>A panic in a task is returned by <code>wait</code> as an error and does not end the thread.</li>
+<li>Dropping the pool waits for tasks that have been started.</li>
+<li><code>pool.scope(...)</code> executes tasks that borrow local data.</li>
+</ol>
+<h3 id="suggested-approach">Suggested approach</h3>
+<ul>
+<li>Begin with <code>Mutex&lt;VecDeque&lt;Job&gt;&gt;</code> and <code>Condvar</code>, where <code>type Job = Box&lt;dyn FnOnce() + Send&gt;</code>.</li>
+<li>Implement requirement 4 last. It requires a careful argument about lifetimes and a small amount of unsafe code.</li>
+<li>As an extension, give each thread its own queue and implement work stealing.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<p>Test the scheduling part with Loom, and requirement 4 with Miri. Compare the time for many small tasks with Rayon.</p>
+<p>Related chapters: <a href="/ferrust/learn/locks/">37</a>, <a href="/ferrust/learn/build-lock/">39</a>, <a href="/ferrust/learn/parallel/">40</a></p>
+<h2 id="4-chat-server">4. Chat server</h2>
+<p><strong>After part 7.</strong> A server with Tokio to which several clients connect with <code>nc</code> or <code>telnet</code>.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li>Each client chooses a name. Messages are sent to all other clients in the same room.</li>
+<li>Commands: <code>/join ROOM</code>, <code>/who</code> and <code>/quit</code>.</li>
+<li>A slow client must not delay others. If its queue is full, it is disconnected.</li>
+<li>A client without activity is disconnected after five minutes.</li>
+<li>The server ends after Ctrl+C, once all clients have been informed.</li>
+</ol>
+<h3 id="suggested-approach">Suggested approach</h3>
+<ul>
+<li>Use one task per connection, and one task that owns the state of all rooms and receives commands through an <code>mpsc</code> channel.</li>
+<li>Separate the protocol from the network: a function that parses a line into a <code>Command</code> can be tested without a connection.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<p>Write integration tests that open connections to a server on port 0. Use <code>tokio::time::pause</code> for the time limit. Check each <code>select!</code> for cancellation safety.</p>
+<p>Related chapters: <a href="/ferrust/learn/executor/">45</a>, <a href="/ferrust/learn/tokio/">46</a></p>
+<h2 id="5-derive-macro">5. Derive macro</h2>
+<p><strong>After part 8.</strong> <code>#[derive(Builder)]</code> generates a builder for a struct.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li><code>Command::builder().program(&quot;ls&quot;).arg(&quot;-l&quot;).build()?</code> creates the struct.</li>
+<li>Fields of the type <code>Option&lt;T&gt;</code> are optional. If another field is missing, <code>build</code> returns an error that contains its name.</li>
+<li>The attribute <code>#[builder(each = &quot;arg&quot;)]</code> on a <code>Vec</code> field generates a method that adds a single element.</li>
+<li>Generic structs are supported.</li>
+<li>Incorrect attributes produce an error at the correct position.</li>
+</ol>
+<h3 id="suggested-approach">Suggested approach</h3>
+<ul>
+<li>Work in small steps, and inspect the result with <code>cargo expand</code>.</li>
+<li>Develop the logic as a function on <code>proc_macro2::TokenStream</code>, as in chapter 48.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<p>Use <code>trybuild</code> for valid and invalid inputs. The <a href="https://github.com/dtolnay/proc-macro-workshop">proc macro workshop</a> contains a similar exercise with tests.</p>
+<p>Related chapters: <a href="/ferrust/learn/macro-rules/">47</a>, <a href="/ferrust/learn/proc-macros/">48</a></p>
+<h2 id="6-arena-allocator">6. Arena allocator</h2>
+<p><strong>After part 9.</strong> A bump allocator that provides references to values of different types and frees all of them together.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li><code>arena.alloc(value)</code> takes <code>&amp;self</code> and returns <code>&amp;mut T</code>.</li>
+<li><code>arena.alloc_slice(&amp;[T])</code> copies a slice for <code>T: Copy</code>.</li>
+<li>The memory consists of blocks that grow in size. Existing values are never moved.</li>
+<li>The alignment of each type is respected, and zero-sized types work.</li>
+<li><code>arena.reset()</code> takes <code>&amp;mut self</code> and makes the memory available again.</li>
+</ol>
+<h3 id="suggested-approach">Suggested approach</h3>
+<ul>
+<li>Store the current position in <code>Cell&lt;NonNull&lt;u8&gt;&gt;</code>.</li>
+<li>Decide whether destructors run, and document the decision. The simplest version does not call them.</li>
+<li>Explain in a <code>SAFETY</code> comment why two calls of <code>alloc</code> can never return overlapping references.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<p>Run all tests with Miri under both aliasing models, and test types with an alignment of 16 and 64. Compare the speed with <code>Box</code> for one million small objects.</p>
+<p>Related chapters: <a href="/ferrust/learn/layout/">52</a>, <a href="/ferrust/learn/raw-pointers/">53</a>, <a href="/ferrust/learn/vec/">55</a></p>
+</div></div></main><footer class="foot" data-pagefind-ignore><span>Ferrust is a free, open source project by Prufable. It is not affiliated with the Rust Foundation. Visits are counted without cookies.</span><a href="/ferrust/projects/">Projects</a><a href="/ferrust/glossary/">Glossary</a><a href="/ferrust/about/">About</a><a href="https://github.com/Prufable/ferrust">Source on GitHub</a><button type="button" data-look-button>Switch theme</button></footer><dialog class="search" aria-label="Search" data-search="/ferrust/pagefind/pagefind.js"><form method="dialog" class="row" style="flex-wrap: nowrap"><label class="sr" for="search-field">Search Ferrust</label><input class="field" id="search-field" type="search" placeholder="Search chapters, errors and terms" autocomplete="off"><button class="btn quiet">Close</button></form><p class="soft" role="status" data-status></p><ol class="results"></ol></dialog><script type="module">var e=document.querySelector(`dialog.search`),t=e?.querySelector(`input`),n=e?.querySelector(`ol`),r=e?.querySelector(`[data-status]`),i;function a(){e?.showModal(),t?.select()}document.querySelector(`[data-open-search]`)?.addEventListener(`click`,a),document.addEventListener(`keydown`,e=>{e.key===`k`&&(e.metaKey||e.ctrlKey)&&(e.preventDefault(),a())}),e?.addEventListener(`click`,t=>t.target===e&&e.close()),t?.addEventListener(`input`,async()=>{if(!n||!r||!e)return;let a=t.value.trim();if(!a){n.replaceChildren(),r.textContent=``;return}try{i??=await import(e.dataset.search)}catch{r.textContent=`Search only works on the finished site.`;return}let o=await i?.debouncedSearch(a);if(!o)return;let s=await Promise.all(o.results.slice(0,8).map(e=>e.data()));r.textContent=s.length?``:`Nothing found for “${a}”.`,n.replaceChildren(...s.map(e=>{let t=document.createElement(`li`),n=document.createElement(`a`);n.href=e.url,n.textContent=e.meta.title,n.style.fontWeight=`600`;let r=document.createElement(`p`);return r.innerHTML=e.excerpt,t.append(n,r),t}))});</script><script type="module" src="/ferrust/_astro/Page.astro_astro_type_script_index_0_lang.sI2OFQtg.js"></script></body></html>

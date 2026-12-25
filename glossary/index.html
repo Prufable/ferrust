@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glossary · Ferrust</title><meta name="description" content="Rust terms and common compiler errors, explained briefly."><link rel="icon" href="/ferrust/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://prufable.github.io/ferrust/glossary/"><meta property="og:title" content="Glossary · Ferrust"><meta property="og:description" content="Rust terms and common compiler errors, explained briefly."><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1218" media="(prefers-color-scheme: dark)"><script>
+      try {
+        const look = localStorage.getItem('ferrust.look');
+        if (look) document.documentElement.dataset.look = look;
+      } catch {}
+    </script><link rel="stylesheet" href="/ferrust/_astro/Page.Dma8fyXI.css"></head><body><a class="skip" href="#main">Skip to the page</a><header class="top" data-pagefind-ignore><a class="logo" href="/ferrust/"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 1V27M9 1V6M9 12V17M15 1V6M15 12V17M21 1V6" stroke="currentColor" stroke-width="3.4"></path></svg>Ferrust</a><span class="where"></span><nav aria-label="Main"><a href="/ferrust/chapters/">Chapters</a><a href="/ferrust/playground/">Playground</a><a href="/ferrust/cpp/">C++ to Rust</a><a href="/ferrust/library/">Library</a><a href="/ferrust/progress/">Progress</a></nav><button type="button" data-open-search>Search</button></header><main id="main"><div class="page"><div class="head"><h1>Glossary</h1><p class="lead">Definitions of terms used in the course, followed by common compiler errors, their causes and solutions.</p></div><div class="filter" data-filter><label for="filter">Filter by term or error code</label><input class="field" id="filter" type="search" autocomplete="off"><p class="soft" role="status" data-none></p></div><div class="entries" data-pagefind-body><section class="prose" data-group><h2 id="terms">Terms</h2>
+<div class="entry" data-item><h3 id="abi">ABI</h3>
+<p>The binary interface of functions and types: how arguments are passed and how data is stored. Rust has no stable ABI of its own and uses that of C for interoperability. <a href="/ferrust/learn/ffi/">Chapter 56</a></p>
+</div><div class="entry" data-item><h3 id="aliasing">Aliasing</h3>
+<p>Two or more pointers refer to the same memory. Rust permits either aliasing or mutation, but not both at the same time. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="arena">Arena</h3>
+<p>A container that owns many objects and frees them together. Indices into an arena often replace pointers. <a href="/ferrust/learn/repairs/">Chapter 16</a></p>
+</div><div class="entry" data-item><h3 id="associated-type">Associated type</h3>
+<p>A type that is determined by the implementation of a trait, such as <code>Iterator::Item</code>. <a href="/ferrust/learn/associated/">Chapter 19</a></p>
+</div><div class="entry" data-item><h3 id="auto-trait">Auto trait</h3>
+<p>A trait that the compiler implements automatically if all fields implement it: <code>Send</code>, <code>Sync</code>, <code>Unpin</code>, <code>UnwindSafe</code>. <a href="/ferrust/learn/threads/">Chapter 36</a></p>
+</div><div class="entry" data-item><h3 id="binding-mode">Binding mode</h3>
+<p>Determines whether a pattern moves, copies or borrows the matched value. <a href="/ferrust/learn/patterns/">Chapter 8</a></p>
+</div><div class="entry" data-item><h3 id="borrow">Borrow</h3>
+<p>A temporary access to a value through a reference without taking ownership. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="coherence">Coherence</h3>
+<p>The rule that at most one implementation of a trait exists for each type. The orphan rule ensures this across crates. <a href="/ferrust/learn/traits/">Chapter 18</a></p>
+</div><div class="entry" data-item><h3 id="crate">Crate</h3>
+<p>The unit of compilation: a library or an executable. A package contains one or more crates. <a href="/ferrust/learn/modules/">Chapter 9</a></p>
+</div><div class="entry" data-item><h3 id="deref-coercion">Deref coercion</h3>
+<p>The automatic conversion of <code>&amp;String</code> to <code>&amp;str</code>, and similar conversions, through the trait <code>Deref</code>. <a href="/ferrust/learn/slices/">Chapter 13</a></p>
+</div><div class="entry" data-item><h3 id="discriminant">Discriminant</h3>
+<p>The number that identifies the variant of an enum. <a href="/ferrust/learn/enums/">Chapter 7</a></p>
+</div><div class="entry" data-item><h3 id="drop-flag">Drop flag</h3>
+<p>A hidden variable that records at run time whether a value has been moved and must therefore not be dropped. <a href="/ferrust/learn/drop/">Chapter 11</a></p>
+</div><div class="entry" data-item><h3 id="dyn-compatible">Dyn compatible</h3>
+<p>A trait that can be used as <code>dyn Trait</code>. Formerly called object safe. <a href="/ferrust/learn/dyn/">Chapter 20</a></p>
+</div><div class="entry" data-item><h3 id="edition">Edition</h3>
+<p>A version of the language surface, such as 2024, which each crate selects. Crates of different editions can be combined. <a href="/ferrust/learn/tools/">Chapter 3</a></p>
+</div><div class="entry" data-item><h3 id="executor">Executor</h3>
+<p>The component that polls futures until they are complete, for example Tokio. <a href="/ferrust/learn/executor/">Chapter 45</a></p>
+</div><div class="entry" data-item><h3 id="fat-pointer">Fat pointer</h3>
+<p>A pointer with additional information: the length for slices, or the vtable for trait objects. <a href="/ferrust/learn/slices/">Chapter 13</a></p>
+</div><div class="entry" data-item><h3 id="future">Future</h3>
+<p>A value that represents an asynchronous computation and makes progress when polled. <a href="/ferrust/learn/futures/">Chapter 42</a></p>
+</div><div class="entry" data-item><h3 id="hygiene">Hygiene</h3>
+<p>The property that local variables in a macro do not conflict with those of the caller. <a href="/ferrust/learn/macro-rules/">Chapter 47</a></p>
+</div><div class="entry" data-item><h3 id="interior-mutability">Interior mutability</h3>
+<p>Modification through a shared reference, as provided by <code>Cell</code>, <code>RefCell</code>, <code>Mutex</code> and atomics. Based on <code>UnsafeCell</code>. <a href="/ferrust/learn/smart-pointers/">Chapter 27</a></p>
+</div><div class="entry" data-item><h3 id="lifetime">Lifetime</h3>
+<p>The part of the program in which a reference is valid. Written as <code>&#39;a</code>. <a href="/ferrust/learn/lifetimes/">Chapter 14</a></p>
+</div><div class="entry" data-item><h3 id="loan">Loan</h3>
+<p>The result of a borrow expression in the borrow checker: a place, a kind of access and the region in which it is active. <a href="/ferrust/learn/borrow-checker/">Chapter 15</a></p>
+</div><div class="entry" data-item><h3 id="mir">MIR</h3>
+<p>The mid-level intermediate representation of the compiler, on which borrow checking takes place. <a href="/ferrust/learn/compiler/">Chapter 57</a></p>
+</div><div class="entry" data-item><h3 id="monomorphisation">Monomorphisation</h3>
+<p>The generation of a separate version of a generic function for each combination of types. <a href="/ferrust/learn/generics/">Chapter 17</a></p>
+</div><div class="entry" data-item><h3 id="move">Move</h3>
+<p>The transfer of ownership. The bytes are copied, and the source can no longer be used. <a href="/ferrust/learn/moves/">Chapter 10</a></p>
+</div><div class="entry" data-item><h3 id="newtype">Newtype</h3>
+<p>A struct with a single field that gives a type a new meaning or new trait implementations. <a href="/ferrust/learn/traits/">Chapter 18</a></p>
+</div><div class="entry" data-item><h3 id="niche">Niche</h3>
+<p>A bit pattern that is not a valid value of a type and can represent another enum variant. <a href="/ferrust/learn/layout/">Chapter 52</a></p>
+</div><div class="entry" data-item><h3 id="nll">NLL</h3>
+<p>Non-lexical lifetimes: a borrow ends after its last use, and not at the end of the block. <a href="/ferrust/learn/borrow-checker/">Chapter 15</a></p>
+</div><div class="entry" data-item><h3 id="panic">Panic</h3>
+<p>The controlled termination of a thread after a programming error, usually by unwinding the stack. <a href="/ferrust/learn/panics/">Chapter 25</a></p>
+</div><div class="entry" data-item><h3 id="pin">Pin</h3>
+<p>A pointer wrapper that guarantees that the value it points to is not moved. <a href="/ferrust/learn/pin/">Chapter 44</a></p>
+</div><div class="entry" data-item><h3 id="place">Place</h3>
+<p>An expression that refers to a memory location, such as <code>x</code>, <code>x.field</code> or <code>*p</code>. Corresponds to an lvalue. <a href="/ferrust/learn/expressions/">Chapter 5</a></p>
+</div><div class="entry" data-item><h3 id="poisoning">Poisoning</h3>
+<p>The state of a mutex after a panic while it was locked. <a href="/ferrust/learn/locks/">Chapter 37</a></p>
+</div><div class="entry" data-item><h3 id="provenance">Provenance</h3>
+<p>The part of a pointer that describes which allocation it may access. <a href="/ferrust/learn/raw-pointers/">Chapter 53</a></p>
+</div><div class="entry" data-item><h3 id="reborrow">Reborrow</h3>
+<p>The creation of a shorter borrow from an existing reference, for example <code>&amp;mut *r</code>. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="soundness">Soundness</h3>
+<p>The property that safe code cannot cause undefined behaviour through an interface. <a href="/ferrust/learn/unsafe/">Chapter 51</a></p>
+</div><div class="entry" data-item><h3 id="trait-object">Trait object</h3>
+<p>A value of the type <code>dyn Trait</code>, accessed through a pointer with a vtable. <a href="/ferrust/learn/dyn/">Chapter 20</a></p>
+</div><div class="entry" data-item><h3 id="turbofish">Turbofish</h3>
+<p>The syntax <code>::&lt;T&gt;</code> for explicit type arguments, as in <code>parse::&lt;i32&gt;()</code>. <a href="/ferrust/learn/generics/">Chapter 17</a></p>
+</div><div class="entry" data-item><h3 id="typestate">Typestate</h3>
+<p>The representation of an object&#39;s state by its type, so that invalid operations do not compile. <a href="/ferrust/learn/api/">Chapter 34</a></p>
+</div><div class="entry" data-item><h3 id="undefined-behaviour">Undefined behaviour</h3>
+<p>An operation to which the language gives no meaning. The compiler assumes that it does not occur. <a href="/ferrust/learn/ub/">Chapter 58</a></p>
+</div><div class="entry" data-item><h3 id="unwinding">Unwinding</h3>
+<p>The execution of destructors during a panic, from the innermost to the outermost function. <a href="/ferrust/learn/panics/">Chapter 25</a></p>
+</div><div class="entry" data-item><h3 id="variance">Variance</h3>
+<p>The rule for how a relation between lifetimes carries over to types that contain them. <a href="/ferrust/learn/variance/">Chapter 54</a></p>
+</div><div class="entry" data-item><h3 id="waker">Waker</h3>
+<p>The object with which a future informs its executor that it should be polled again. <a href="/ferrust/learn/futures/">Chapter 42</a></p>
+</div><div class="entry" data-item><h3 id="zero-cost-abstraction">Zero-cost abstraction</h3>
+<p>An abstraction whose generated code is as efficient as an equivalent manual implementation. <a href="/ferrust/learn/iterators/">Chapter 22</a></p>
+</div><div class="entry" data-item><h3 id="zst">ZST</h3>
+<p>Zero-sized type: a type without data, such as <code>()</code>. <a href="/ferrust/learn/layout/">Chapter 52</a></p>
+</div></section><section class="prose" data-group><h2 id="common-compiler-errors">Common compiler errors</h2>
+<div class="entry" data-item><h3 id="e0106-missing-lifetime-specifier">E0106: missing lifetime specifier</h3>
+<p>A returned reference has no recognisable source. Name the parameter it originates from with a lifetime, or return an owned value. <a href="/ferrust/learn/lifetimes/">Chapter 14</a></p>
+</div><div class="entry" data-item><h3 id="e0277-the-trait-bound-is-not-satisfied">E0277: the trait bound is not satisfied</h3>
+<p>A type does not implement a required trait. Implement or derive it, or convert the value. For <code>?</code>, a <code>From</code> conversion of the error type may be missing. <a href="/ferrust/learn/traits/">Chapter 18</a></p>
+</div><div class="entry" data-item><h3 id="e0282-type-annotations-needed">E0282: type annotations needed</h3>
+<p>The compiler cannot determine a type. Add it to the variable, or use <code>collect::&lt;Vec&lt;_&gt;&gt;()</code>. <a href="/ferrust/learn/generics/">Chapter 17</a></p>
+</div><div class="entry" data-item><h3 id="e0308-mismatched-types">E0308: mismatched types</h3>
+<p>An expression has a different type than expected. A frequent cause is a semicolon after the last expression of a function. <a href="/ferrust/learn/expressions/">Chapter 5</a></p>
+</div><div class="entry" data-item><h3 id="e0373-closure-may-outlive-the-current-function">E0373: closure may outlive the current function</h3>
+<p>The closure borrows a local variable but may exist longer. Use <code>move</code>, or <code>thread::scope</code> for threads. <a href="/ferrust/learn/closures/">Chapter 21</a></p>
+</div><div class="entry" data-item><h3 id="e0382-use-of-moved-value">E0382: use of moved value</h3>
+<p>A value was used after its ownership had been transferred. Borrow it at the first use, change the order, or clone it. <a href="/ferrust/learn/moves/">Chapter 10</a></p>
+</div><div class="entry" data-item><h3 id="e0432-and-e0433-unresolved-import-or-undeclared-path">E0432 and E0433: unresolved import or undeclared path</h3>
+<p>A module or crate was not found. Check <code>mod</code> declarations, <code>crate::</code> at the beginning of the path and the dependencies in <code>Cargo.toml</code>. <a href="/ferrust/learn/modules/">Chapter 9</a></p>
+</div><div class="entry" data-item><h3 id="e0499-cannot-borrow-as-mutable-more-than-once">E0499: cannot borrow as mutable more than once</h3>
+<p>Two <code>&amp;mut</code> to the same value are active at the same time. End the first one earlier, split the value, or use an index. <a href="/ferrust/learn/repairs/">Chapter 16</a></p>
+</div><div class="entry" data-item><h3 id="e0502-cannot-borrow-as-mutable-because-it-is-also-borrowed-as-immutable">E0502: cannot borrow as mutable because it is also borrowed as immutable</h3>
+<p>A value is modified while a shared reference is still in use. Typical causes are a <code>push</code> during an iteration, or a reference to an element. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="e0505-cannot-move-out-because-it-is-borrowed">E0505: cannot move out because it is borrowed</h3>
+<p>A value is moved or dropped while a reference to it exists. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="e0506-cannot-assign-because-it-is-borrowed">E0506: cannot assign because it is borrowed</h3>
+<p>An assignment would change a value to which a reference is still in use. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="e0507-cannot-move-out-of-borrowed-content">E0507: cannot move out of borrowed content</h3>
+<p>A value behind a reference cannot be moved. Use <code>clone</code>, <code>mem::take</code>, <code>Option::take</code>, or borrow it in the pattern. <a href="/ferrust/learn/repairs/">Chapter 16</a></p>
+</div><div class="entry" data-item><h3 id="e0515-cannot-return-reference-to-local-variable">E0515: cannot return reference to local variable</h3>
+<p>The variable is dropped at the end of the function. Return the value itself. <a href="/ferrust/learn/lifetimes/">Chapter 14</a></p>
+</div><div class="entry" data-item><h3 id="e0596-cannot-borrow-as-mutable">E0596: cannot borrow as mutable</h3>
+<p>The variable is not declared with <code>mut</code>, or the reference is a shared one. <a href="/ferrust/learn/borrowing/">Chapter 12</a></p>
+</div><div class="entry" data-item><h3 id="e0597-borrowed-value-does-not-live-long-enough">E0597: borrowed value does not live long enough</h3>
+<p>A reference is used after its target has been dropped. Declare the target earlier or in an outer scope. <a href="/ferrust/learn/lifetimes/">Chapter 14</a></p>
+</div><div class="entry" data-item><h3 id="e0599-no-method-found">E0599: no method found</h3>
+<p>The method does not exist, its trait is not in scope, or its bounds are not satisfied. <a href="/ferrust/learn/traits/">Chapter 18</a></p>
+</div><div class="entry" data-item><h3 id="e0716-temporary-value-dropped-while-borrowed">E0716: temporary value dropped while borrowed</h3>
+<p>A temporary value is dropped at the end of the statement. Assign it to a variable. <a href="/ferrust/learn/drop/">Chapter 11</a></p>
+</div><div class="entry" data-item><h3 id="future-cannot-be-sent-between-threads-safely">Future cannot be sent between threads safely</h3>
+<p>A value that is not <code>Send</code>, such as <code>Rc</code> or a <code>MutexGuard</code>, exists across an <code>await</code>. <a href="/ferrust/learn/async-await/">Chapter 43</a></p>
+</div></section></div><script type="module">var e=document.querySelector(`[data-filter] input`),t=document.querySelector(`[data-none]`);for(let e of document.querySelectorAll(`[data-group] tbody tr`))e.setAttribute(`data-item`,``);var n=[...document.querySelectorAll(`[data-item]`)].map(e=>({el:e,text:(e.textContent??``).toLowerCase()}));function r(){let r=(e?.value??``).toLowerCase().split(/\s+/).filter(Boolean),i=0;for(let{el:e,text:t}of n)e.hidden=!r.every(e=>t.includes(e)),e.hidden||i++;for(let e of document.querySelectorAll(`[data-group]`))e.hidden=!e.querySelector(`[data-item]:not([hidden])`);t&&(t.textContent=i?``:`No entry matches “${e?.value}”.`)}e?.addEventListener(`input`,r),r();</script></div></main><footer class="foot" data-pagefind-ignore><span>Ferrust is a free, open source project by Prufable. It is not affiliated with the Rust Foundation. Visits are counted without cookies.</span><a href="/ferrust/projects/">Projects</a><a href="/ferrust/glossary/">Glossary</a><a href="/ferrust/about/">About</a><a href="https://github.com/Prufable/ferrust">Source on GitHub</a><button type="button" data-look-button>Switch theme</button></footer><dialog class="search" aria-label="Search" data-search="/ferrust/pagefind/pagefind.js"><form method="dialog" class="row" style="flex-wrap: nowrap"><label class="sr" for="search-field">Search Ferrust</label><input class="field" id="search-field" type="search" placeholder="Search chapters, errors and terms" autocomplete="off"><button class="btn quiet">Close</button></form><p class="soft" role="status" data-status></p><ol class="results"></ol></dialog><script type="module">var e=document.querySelector(`dialog.search`),t=e?.querySelector(`input`),n=e?.querySelector(`ol`),r=e?.querySelector(`[data-status]`),i;function a(){e?.showModal(),t?.select()}document.querySelector(`[data-open-search]`)?.addEventListener(`click`,a),document.addEventListener(`keydown`,e=>{e.key===`k`&&(e.metaKey||e.ctrlKey)&&(e.preventDefault(),a())}),e?.addEventListener(`click`,t=>t.target===e&&e.close()),t?.addEventListener(`input`,async()=>{if(!n||!r||!e)return;let a=t.value.trim();if(!a){n.replaceChildren(),r.textContent=``;return}try{i??=await import(e.dataset.search)}catch{r.textContent=`Search only works on the finished site.`;return}let o=await i?.debouncedSearch(a);if(!o)return;let s=await Promise.all(o.results.slice(0,8).map(e=>e.data()));r.textContent=s.length?``:`Nothing found for “${a}”.`,n.replaceChildren(...s.map(e=>{let t=document.createElement(`li`),n=document.createElement(`a`);n.href=e.url,n.textContent=e.meta.title,n.style.fontWeight=`600`;let r=document.createElement(`p`);return r.innerHTML=e.excerpt,t.append(n,r),t}))});</script><script type="module" src="/ferrust/_astro/Page.astro_astro_type_script_index_0_lang.sI2OFQtg.js"></script></body></html>
