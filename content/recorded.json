@@ -6,6 +6,13 @@
   "stderr": "",
   "code": 0
  },
+ "01fbeac684cff11f": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "invitation sent to ada@example.org\nErr(\"\\\"ada\\\" is not an e-mail address\")\n",
+  "stderr": "",
+  "code": 0
+ },
  "04e05dec488f8e1f": {
   "compiled": true,
   "messages": "",
@@ -510,6 +517,13 @@
   "stderr": "",
   "code": 0
  },
+ "9b7888c28a67169a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "300\n",
+  "stderr": "",
+  "code": 0
+ },
  "9bb3b9cea452e67b": {
   "compiled": true,
   "messages": "",
@@ -608,6 +622,13 @@
   "stderr": "",
   "code": 0
  },
+ "bce6212aa9067108": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "3\n1\n2\ntrue\n",
+  "stderr": "",
+  "code": 0
+ },
  "bd2f5416ffcb91cb": {
   "compiled": true,
   "messages": "warning: fields `x` and `y` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Point {\n  |        ----- fields in this struct\n3 |     x: i32,\n  |     ^\n4 |     y: i32,\n  |     ^\n  |\n  = note: `Point` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
@@ -685,10 +706,24 @@
   "stderr": "",
   "code": 0
  },
+ "cc423404b67c3c92": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "1000 inputs passed\n",
+  "stderr": "",
+  "code": 0
+ },
  "cc7258e0793dcec3": {
   "compiled": true,
   "messages": "",
   "stdout": "Ada: [3, 5]\n",
+  "stderr": "",
+  "code": 0
+ },
+ "cda55408881c35d5": {
+  "compiled": true,
+  "messages": "warning: fields `url`, `retries`, and `headers` are never read\n --> src/main.rs:3:5\n  |\n2 | pub struct Request {\n  |            ------- fields in this struct\n3 |     url: String,\n  |     ^^^\n4 |     retries: u32,\n  |     ^^^^^^^\n5 |     headers: Vec<(String, String)>,\n  |     ^^^^^^^\n  |\n  = note: `Request` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "Ok(Request { url: \"https://example.org\", retries: 5, headers: [(\"Accept\", \"text/html\")] })\nErr(\"only https is supported\")\n",
   "stderr": "",
   "code": 0
  },
@@ -724,6 +759,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "11 12\n",
+  "stderr": "",
+  "code": 0
+ },
+ "d65e45074ab81f17": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "passed\n",
   "stderr": "",
   "code": 0
  },
@@ -874,6 +916,13 @@
   "stderr": "",
   "code": 0
  },
+ "fa6ab2cbce735858": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "\nrunning 4 tests\ntest tests::empty ... ok\ntest tests::odd_length ... ok\ntest tests::panics - should panic ... ok\ntest tests::with_result ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished\n\n",
+  "stderr": "",
+  "code": 0
+ },
  "fac90261c8161743": {
   "compiled": false,
   "messages": "error[E0507]: cannot move out of `job.name` which is behind a mutable reference\n --> src/main.rs:6:5\n  |\n6 |     job.name\n  |     ^^^^^^^^ move occurs because `job.name` has type `String`, which does not implement the `Copy` trait\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     job.name.clone()\n  |             ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0507`.\n",
@@ -901,5 +950,12 @@
   "stdout": "43\n",
   "stderr": "",
   "code": 0
+ },
+ "ffe5f8ff42df4878": {
+  "compiled": false,
+  "messages": "error[E0599]: no method named `close` found for struct `Door<Closed>` in the current scope\n  --> src/main.rs:28:10\n   |\n 6 | struct Door<State> {\n   | ------------------ method `close` not found for this struct\n...\n28 |     door.close();\n   |          ^^^^^ method not found in `Door<Closed>`\n   |\n   = note: the method was found for `Door<Open>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
  }
 }
