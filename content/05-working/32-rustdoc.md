@@ -51,14 +51,14 @@ Clippy reports missing sections through the lints `missing_panics_doc`, `missing
 
 Lines that begin with `# ` are compiled but not displayed. They are used for imports and for setup that would distract from the example.
 
-````markdown
+```rust show
 /// ```
 /// # fn main() -> Result<(), std::num::ParseIntError> {
 /// let n: u32 = "42".parse()?;
 /// # Ok(())
 /// # }
 /// ```
-````
+```
 
 | Annotation | Effect |
 |---|---|

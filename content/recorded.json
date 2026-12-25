@@ -20,6 +20,20 @@
   "stderr": "",
   "code": 0
  },
+ "05a16684cb1119ff": {
+  "compiled": false,
+  "messages": "error[E0382]: borrow of moved value: `text`\n --> src/main.rs:9:25\n  |\n7 |         let text = String::from(\"ready\");\n  |             ---- move occurs because `text` has type `String`, which does not implement the `Copy` trait\n8 |         tx.send(text).unwrap();\n  |                 ---- value moved here\n9 |         println!(\"sent {text}\");\n  |                         ^^^^ value borrowed here after move\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "05be0763db179bf6": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[3, 2, 10]\n",
+  "stderr": "",
+  "code": 0
+ },
  "09b3cbc6d19eb146": {
   "compiled": false,
   "messages": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn square(n: i32) -> i32 {\n  |    ------            ^^^ expected `i32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     n * n;\n  |          - help: remove this semicolon to return this value\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
@@ -59,6 +73,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "499999500000 true\n1.5s\n",
+  "stderr": "",
+  "code": 0
+ },
+ "13c40c6be3123de1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "400 values, consistent: true\n",
   "stderr": "",
   "code": 0
  },
@@ -167,6 +188,13 @@
   "stderr": "usage: greet NAME\n",
   "code": 0
  },
+ "36cc22301cb4afbe": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "done\n",
+  "stderr": "",
+  "code": 0
+ },
  "3b6a8fbf3ac572d5": {
   "compiled": true,
   "messages": "",
@@ -178,6 +206,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "a shape with area 3.14\na square with side 2\n",
+  "stderr": "",
+  "code": 0
+ },
+ "3e2d6d062469a143": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "6\n",
   "stderr": "",
   "code": 0
  },
@@ -199,6 +234,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "3\nOk([1, 2, 3])\nErr(ParseIntError { kind: InvalidDigit })\n",
+  "stderr": "",
+  "code": 0
+ },
+ "49732149d33929b6": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "42\n",
   "stderr": "",
   "code": 0
  },
@@ -293,6 +335,13 @@
   "stderr": "",
   "code": 1
  },
+ "5f82f9030ca0abd9": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "5000050000\n",
+  "stderr": "",
+  "code": 0
+ },
  "62e1c25a647fbd25": {
   "compiled": true,
   "messages": "",
@@ -307,6 +356,13 @@
   "stderr": "",
   "code": 1
  },
+ "640a3950bd1651ff": {
+  "compiled": true,
+  "messages": "warning: fields `name` and `limits` are never read\n --> src/main.rs:5:5\n  |\n4 | struct Config {\n  |        ------ fields in this struct\n5 |     name: String,\n  |     ^^^^\n6 |     limits: Vec<u32>,\n  |     ^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+  "stdout": "checked at compile time\n",
+  "stderr": "",
+  "code": 0
+ },
  "66219b48f4e5224d": {
   "compiled": true,
   "messages": "",
@@ -314,10 +370,24 @@
   "stderr": "",
   "code": 0
  },
+ "6b207679466f8c14": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[0, 1, 2]\nOk(()) Err(\"b\")\n",
+  "stderr": "",
+  "code": 0
+ },
  "6ba68b40eab02e06": {
   "compiled": true,
   "messages": "",
   "stdout": "RUST\n",
+  "stderr": "",
+  "code": 0
+ },
+ "6bb767aa613a0cd8": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "5133\n[\"ferrite\", \"iron\", \"oxide\", \"rust\"]\n20\n",
   "stderr": "",
   "code": 0
  },
@@ -391,6 +461,13 @@
   "stderr": "",
   "code": 1
  },
+ "7f17152db02a0dd8": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[0, 10, 20]\n",
+  "stderr": "",
+  "code": 0
+ },
  "8147ebd6627a0ef5": {
   "compiled": true,
   "messages": "",
@@ -433,6 +510,13 @@
   "stderr": "",
   "code": 0
  },
+ "87b7b2a25862b0d5": {
+  "compiled": false,
+  "messages": "error[E0277]: `Rc<i32>` cannot be sent between threads safely\n --> src/main.rs:7:19\n  |\n7 |     thread::spawn(move || println!(\"{copy}\")).join().unwrap();\n  |     ------------- -------^^^^^^^^^^^^^^^^^^^\n  |     |             |\n  |     |             `Rc<i32>` cannot be sent between threads safely\n  |     |             within this `{closure@src/main.rs:7:19: 7:26}`\n  |     required by a bound introduced by this call\n  |\n  = help: within `{closure@src/main.rs:7:19: 7:26}`, the trait `Send` is not implemented for `Rc<i32>`\nnote: required because `copy` is used within this closure\n --> src/main.rs:7:38\n  |\n7 |     thread::spawn(move || println!(\"{copy}\")).join().unwrap();\n  |                                      ^^^^\nnote: required by a bound in `spawn`\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/functions.rs:125:0\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "88f89c17213022b8": {
   "compiled": true,
   "messages": "",
@@ -468,6 +552,13 @@
   "stderr": "",
   "code": 0
  },
+ "8bdc8fb032fa7605": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "5\n",
+  "stderr": "",
+  "code": 0
+ },
  "8e77d274d8cbc6de": {
   "compiled": false,
   "messages": "error[E0117]: only traits defined in the current crate can be implemented for types defined outside of the crate\n --> src/main.rs:3:1\n  |\n3 | impl Display for Vec<i32> {\n  | ^^^^^^^^^^^^^^^^^--------\n  |                  |\n  |                  `Vec` is not defined in the current crate\n  |\n  = note: impl doesn't have any local type before any uncovered type parameters\n  = note: for more information see https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules\n  = note: define and implement a trait or new type instead\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0117`.\n",
@@ -500,6 +591,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "7\n",
+  "stderr": "",
+  "code": 0
+ },
+ "9312051a083d64b4": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "4000\n",
   "stderr": "",
   "code": 0
  },
@@ -587,6 +685,13 @@
   "stderr": "",
   "code": 1
  },
+ "ac73bdd1778be44a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "4000\n",
+  "stderr": "",
+  "code": 0
+ },
  "acb049ab3361367c": {
   "compiled": false,
   "messages": "error[E0499]: cannot borrow `v` as mutable more than once at a time\n --> src/main.rs:4:18\n  |\n3 |     let a = &mut v[0];\n  |                  - first mutable borrow occurs here\n4 |     let b = &mut v[3];\n  |                  ^ second mutable borrow occurs here\n5 |     std::mem::swap(a, b);\n  |                    - first borrow later used here\n  |\n  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`.\n",
@@ -629,6 +734,13 @@
   "stderr": "",
   "code": 0
  },
+ "bd10a167303fe553": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[1, 2, 3, 5, 7, 8, 9]\n",
+  "stderr": "",
+  "code": 0
+ },
  "bd2f5416ffcb91cb": {
   "compiled": true,
   "messages": "warning: fields `x` and `y` are never read\n --> src/main.rs:3:5\n  |\n2 | struct Point {\n  |        ----- fields in this struct\n3 |     x: i32,\n  |     ^\n4 |     y: i32,\n  |     ^\n  |\n  = note: `Point` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
@@ -664,6 +776,13 @@
   "stderr": "",
   "code": 0
  },
+ "c0f925f4139277ce": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "6\n",
+  "stderr": "",
+  "code": 0
+ },
  "c1e684f1638b9ac6": {
   "compiled": true,
   "messages": "",
@@ -688,6 +807,13 @@
  "c93ba56ab635238e": {
   "compiled": false,
   "messages": "error[E0597]: `other` does not live long enough\n  --> src/main.rs:10:32\n   |\n 9 |         let other = String::from(\"oxide\");\n   |             ----- binding `other` declared here\n10 |         result = longer(&name, &other);\n   |                                ^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `other` dropped here while still borrowed\n12 |     println!(\"{result}\");\n   |                ------ borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0597`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "cabe795b7ce5590d": {
+  "compiled": false,
+  "messages": "error[E0499]: cannot borrow `total` as mutable more than once at a time\n --> src/main.rs:7:17\n  |\n5 |     thread::scope(|s| {\n  |                    - has type `&'1 Scope<'1, '_>`\n6 |         s.spawn(|| total += 1);\n  |         ----------------------\n  |         |       |  |\n  |         |       |  first borrow occurs due to use of `total` in closure\n  |         |       first mutable borrow occurs here\n  |         argument requires that `total` is borrowed for `'1`\n7 |         s.spawn(|| total += 1);\n  |                 ^^ ----- second borrow occurs due to use of `total` in closure\n  |                 |\n  |                 second mutable borrow occurs here\n  |\nnote: requirement that the value outlives `'1` introduced here\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/scoped.rs:203:34\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
@@ -748,6 +874,13 @@
   "stderr": "",
   "code": 1
  },
+ "d315e49422ea9f27": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "true false 95\n",
+  "stderr": "",
+  "code": 0
+ },
  "d4781108d63a2610": {
   "compiled": false,
   "messages": "error[E0119]: conflicting implementations of trait `Describe` for type `i32`\n  --> src/main.rs:11:1\n   |\n 5 | impl<T: std::fmt::Debug> Describe for T {\n   | --------------------------------------- first implementation here\n...\n11 | impl Describe for i32 {\n   | ^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `i32`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0119`.\n",
@@ -801,6 +934,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "111 steps\n3 2 1 0 \n7 x 6\n",
+  "stderr": "",
+  "code": 0
+ },
+ "e03410cbebdc8d33": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "[1, 4, 5, 2, 3, 6]\n",
   "stderr": "",
   "code": 0
  },
