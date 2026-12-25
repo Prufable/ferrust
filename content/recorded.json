@@ -83,6 +83,13 @@
   "stderr": "",
   "code": 0
  },
+ "13fc0954bafd722e": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "waiting\nfinished\n",
+  "stderr": "",
+  "code": 0
+ },
  "177e39b5c28429b9": {
   "compiled": true,
   "messages": "",
@@ -96,6 +103,13 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "1aba1e786a478772": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "a loaded\nb loaded, c loaded\nd loaded\n",
+  "stderr": "",
+  "code": 0
  },
  "1ae4ce58ce9b8ade": {
   "compiled": true,
@@ -153,6 +167,13 @@
   "stderr": "",
   "code": 0
  },
+ "2e0eae12f9a97afc": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "pending\npending\ndone after 3 polls\n",
+  "stderr": "",
+  "code": 0
+ },
  "2f092f84f03eb2ca": {
   "compiled": false,
   "messages": "error[E0373]: closure may outlive the current function, but it borrows `start`, which is owned by the current function\n --> src/main.rs:3:5\n  |\n3 |     |n| n + start\n  |     ^^^     ----- `start` is borrowed here\n  |     |\n  |     may outlive borrowed value `start`\n  |\nnote: closure is returned here\n --> src/main.rs:3:5\n  |\n3 |     |n| n + start\n  |     ^^^^^^^^^^^^^\nhelp: to force the closure to take ownership of `start` (and any other referenced variables), use the `move` keyword\n  |\n3 |     move |n| n + start\n  |     ++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0373`.\n",
@@ -195,6 +216,20 @@
   "stderr": "",
   "code": 0
  },
+ "3821f07589323a37": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(10)\n",
+  "stderr": "",
+  "code": 0
+ },
+ "3b689d010a5690fe": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "created\nrunning\nresult 42\n",
+  "stderr": "",
+  "code": 0
+ },
  "3b6a8fbf3ac572d5": {
   "compiled": true,
   "messages": "",
@@ -234,6 +269,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "3\nOk([1, 2, 3])\nErr(ParseIntError { kind: InvalidDigit })\n",
+  "stderr": "",
+  "code": 0
+ },
+ "47f6ddbfa0d5b1b0": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "at most 3 at the same time\n",
   "stderr": "",
   "code": 0
  },
@@ -398,6 +440,13 @@
   "stderr": "",
   "code": 1
  },
+ "6de65c79da423bc8": {
+  "compiled": false,
+  "messages": "error: future cannot be sent between threads safely\n  --> src/main.rs:14:18\n   |\n14 |     require_send(task());\n   |                  ^^^^^^ future returned by `task` is not `Send`\n   |\n   = help: within `impl Future<Output = ()>`, the trait `Send` is not implemented for `Rc<i32>`\nnote: future is not `Send` as this value is used across an await\n  --> src/main.rs:7:12\n   |\n 6 |     let shared = Rc::new(1);\n   |         ------ has type `Rc<i32>` which is not `Send`\n 7 |     step().await;\n   |            ^^^^^ await occurs here, with `shared` maybe used later\nnote: required by a bound in `require_send`\n  --> src/main.rs:11:20\n   |\n11 | fn require_send<T: Send>(_: T) {}\n   |                    ^^^^ required by this bound in `require_send`\n\nerror: aborting due to 1 previous error\n\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "6f604dd71d032606": {
   "compiled": true,
   "messages": "",
@@ -426,6 +475,13 @@
   "stderr": "",
   "code": 0
  },
+ "74129504d8ed3ca5": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "small is under 100 bytes: false\nlarge is over 1000 bytes: true\n",
+  "stderr": "",
+  "code": 0
+ },
  "79439f88b11a9ee3": {
   "compiled": true,
   "messages": "",
@@ -446,6 +502,13 @@
   "stdout": "",
   "stderr": "",
   "code": 1
+ },
+ "7d1ab3bb2fed8db2": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "fast 1\nfast 2\nslow 1\nslow 2\nless than the sum of all waits: true\n",
+  "stderr": "",
+  "code": 0
  },
  "7d3fe88215fd9a6d": {
   "compiled": true,
@@ -727,6 +790,13 @@
   "stderr": "",
   "code": 0
  },
+ "bbc4063178c712da": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "cancelled, resources released\ntime limit reached\ncancelled, resources released\ntrue\n",
+  "stderr": "",
+  "code": 0
+ },
  "bce6212aa9067108": {
   "compiled": true,
   "messages": "",
@@ -993,6 +1063,13 @@
   "stderr": "",
   "code": 0
  },
+ "edfb9c839b3aaf2c": {
+  "compiled": false,
+  "messages": "error[E0733]: recursion in an async fn requires boxing\n --> src/main.rs:1:1\n  |\n1 | async fn count(n: u32) -> u32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2 |     if n == 0 { 0 } else { 1 + count(n - 1).await }\n  |                                ------------------ recursive call here\n  |\n  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0733`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
  "ee32065f268170d8": {
   "compiled": true,
   "messages": "",
@@ -1035,6 +1112,13 @@
   "stderr": "",
   "code": 0
  },
+ "f3a16889fa70160a": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "220\n",
+  "stderr": "",
+  "code": 0
+ },
  "f5d4d99c28b0ad16": {
   "compiled": false,
   "messages": "error[E0382]: borrow of moved value: `name`\n --> src/main.rs:8:16\n  |\n6 |     let name = String::from(\"ferris\");\n  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait\n7 |     let loud = shout(name);\n  |                      ---- value moved here\n8 |     println!(\"{name} {loud}\");\n  |                ^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `shout` to borrow instead if owning the value isn't necessary\n --> src/main.rs:1:13\n  |\n1 | fn shout(s: String) -> String {\n  |    -----    ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     let loud = shout(name.clone());\n  |                          ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`.\n",
@@ -1046,6 +1130,13 @@
   "compiled": true,
   "messages": "",
   "stdout": "reading text\n4\nwriting text\n",
+  "stderr": "",
+  "code": 0
+ },
+ "f6d4c205494f76b1": {
+  "compiled": true,
+  "messages": "",
+  "stdout": "Some(1)\nReady(2)\nReady(3)\n",
   "stderr": "",
   "code": 0
  },
@@ -1066,6 +1157,13 @@
  "fac90261c8161743": {
   "compiled": false,
   "messages": "error[E0507]: cannot move out of `job.name` which is behind a mutable reference\n --> src/main.rs:6:5\n  |\n6 |     job.name\n  |     ^^^^^^^^ move occurs because `job.name` has type `String`, which does not implement the `Copy` trait\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     job.name.clone()\n  |             ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0507`.\n",
+  "stdout": "",
+  "stderr": "",
+  "code": 1
+ },
+ "fbf51e948d2e2440": {
+  "compiled": false,
+  "messages": "error[E0277]: `{async fn body of work()}` cannot be unpinned\n  --> src/main.rs:11:27\n   |\n 3 | async fn work() {}\n   |                - within this `impl Future<Output = ()>`\n...\n11 |     let pinned = Pin::new(&mut future);\n   |                  -------- ^^^^^^^^^^^ within `impl Future<Output = ()>`, the trait `Unpin` is not implemented for `{async fn body of work()}`\n   |                  |\n   |                  required by a bound introduced by this call\n   |\n   = note: consider using the `pin!` macro\n           consider using `Box::pin` if you need to access the pinned value outside of the current scope\nnote: required because it appears within the type `impl Future<Output = ()>`\n  --> src/main.rs:3:16\n   |\n 3 | async fn work() {}\n   |                ^\nnote: required by a bound in `Pin::<Ptr>::new`\n  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/pin.rs:1181:4\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`.\n",
   "stdout": "",
   "stderr": "",
   "code": 1
